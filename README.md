@@ -1,98 +1,51 @@
-# Impostor-Grammar-System: Hybrid Gamification Platform
+# Tense Trek
 
----
+[Play Tense Trek](https://roberto-rodri.github.io/Scoreboard/) · [Print the nine sentence cards](output/pdf/tense-trek-cards.pdf) · [Read the teaching script](LESSON.md)
 
-## 📋 About The Project
+Can you spot three grammar mistakes in nine sentences? Tense Trek is an English learning game about the **present perfect continuous**. Play in a browser or gather around a table with a teacher, printed cards and a red button.
 
-**Impostor-Grammar-System** es una plataforma de gamificación híbrida diseñada para capturar, procesar y visualizar métricas de rendimiento académico en tiempo real. Desarrollado para una feria de inglés, este sistema resuelve la necesidad de conectar actividades físicas (competencias de gramática) con una visualización digital inmersiva.
+The game started at an English fair. After a short lesson, students pressed a physical button, searched for incorrect sentences and pressed the button again to stop the timer. The fastest players won prizes. This edition keeps that classroom challenge and adds a way to learn and play independently.
 
-El núcleo del proyecto es la integración de datos cross-platform: capturamos tiempos de precisión milimétrica en una interfaz web y los renderizamos instantáneamente en un entorno 3D dentro de **Roblox**, creando un "Leaderboard" competitivo y dinámico para los estudiantes.
+## What learners practice
 
----
+A learner can recite *have or has + been + verb-ing* and still overlook the gap in “We have waiting since noon.” In Tense Trek, learners read complete sentences, identify mistakes and explain how to repair them. Only a round with all three mistakes found qualifies for the leaderboard.
 
-## 🏗️ Data Architecture & Workflow
+## Play online
 
-Como sistema centrado en datos, la integridad y velocidad de la información son prioritarias. El flujo de datos sigue una arquitectura cliente-servidor desacoplada:
+1. Choose **Online**. Follow Maya’s reading timeline, learn when to use *for* and *since*, and try an untimed question. Each answer includes feedback.
+2. Enter a nickname and choose **Start round**. The timer starts when the nine sentences appear.
+3. Select three incorrect sentences. Select a sentence again to change your mind. Press **Finish** to stop the clock.
+4. Review the corrections and explanations, then try another shuffled round.
 
-### Data Flow
-1.  **Data Ingestion (Web Client):** El administrador registra el tiempo de finalización del estudiante mediante un cronómetro web de alta precisión.
-2.  **Persistence Layer (SQL):** Los datos son enviados via API REST a una base de datos SQL centralizada.
-3.  **Data Retrieval (Roblox Client):** El entorno de Roblox, mediante scripts en Luau y `HttpService`, realiza consultas periódicas (polling) a la base de datos.
-4.  **Visualization:** Los datos crudos se transforman en objetos 3D ordenados por rendimiento (ranking) dentro del "Dark Room Dashboard".
+## Run a classroom event
 
-### Database Schema
-La estructura de datos está normalizada para permitir consultas rápidas de ordenamiento (`ORDER BY completion_time ASC`).
+1. Choose **Physical** and print the cards on Letter or A4 paper. Cut along the lines. Keep each number with its sentence.
+2. Teach the tense in person. A [one-minute script and answer key](LESSON.md) are available for the facilitator. The app skips the online lesson in this mode.
+3. Connect a USB button configured to send **Enter**. A keyboard or the on-screen button also works. Use the same computer and browser for the event.
+4. Spread all nine cards face up. Enter a unique nickname and choose **Get ready**. Wait for the player to press the red button before timing begins.
+5. The player presses once, collects three cards with mistakes and presses again. The clock stops immediately.
+6. Select the three numbers the player handed in and choose **Check cards**. Ask the player to say one correction aloud. Return and shuffle the cards before the next turn.
 
-**Table: `competitors_metrics`**
+## Scoring and privacy
 
-| Column Name | Data Type | Constraints | Description |
-| :--- | :--- | :--- | :--- |
-| `id` | `INT` | `PK, AUTO_INCREMENT` | Identificador único del registro. |
-| `nickname` | `VARCHAR(50)` | `NOT NULL` | Gamertag o nombre del estudiante. |
-| `score` | `FLOAT` | `NOT NULL` | Tiempo registrado en milisegundos/segundos. |
+Online and physical play have separate top tens because searching a table and reading a screen take different amounts of time. Each board keeps the fastest qualifying time per nickname, ignoring capitalization. Ties stay in the order recorded. Times show minutes, seconds and hundredths.
 
----
+The game stores scores and the sound preference in this browser. It never sends nicknames or answers to a server. If browser storage is unavailable, scores last only for the current page session. Use **Leaderboard** to clear a mode’s results before a new event. For a prize round, keep the facilitator in charge of the device.
 
-## 💻 Tech Stack
+## Run locally
 
-### Frontend (Data Entry)
-* **HTML5 / CSS3:** Interfaz responsiva para el cronómetro.
-* **JavaScript (ES6+):** Lógica del cronómetro y manejo de peticiones `fetch` hacia el backend.
+The playable site uses HTML, CSS and JavaScript modules. Serve the `docs` folder from the repository root with Python 3.
 
-### Backend & Storage
-* **SQL (MySQL/SQLite):** Motor de base de datos relacional.
-* **Python/PHP (Middleware):** API encargada de recibir los POST de la web y servir los JSON al cliente de Roblox.
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
 
-### Visualization (3D Environment)
-* **Roblox Studio:** Motor gráfico.
-* **Luau:** Lenguaje de scripting para la manipulación de GUI y llamadas HTTP (`HttpService`) dentro del juego.
+Open [localhost on port 8000](http://127.0.0.1:8000/). No database or package installation is needed. To run the scoring and deck tests with Node.js 18 or later, use `node --test tests/game.test.mjs`.
 
----
+GitHub Pages serves `/docs` on the `codex/tense-trek` branch. The lesson lives in `docs/lesson.mjs`, the prompts and scoring in `docs/game.mjs`, and the game screens in `docs/app.mjs`. If you change the printed deck, reprint it and update the answer key and tests.
 
-## 🚀 Features
+## Project history and credits
 
-* **⏱️ Precision Timer Web Interface:** Herramienta de captura de datos libre de latencia para los jueces de la feria.
-* **💾 Persistent Data Storage:** Garantiza que ningún puntaje se pierda, incluso si el servidor de visualización se reinicia.
-* **🏆 "Dark Room Dashboard" (Roblox):**
-    * Visualización inmersiva del Top 10 global.
-    * Actualización en tiempo casi real.
-    * Diseño temático basado en "Among Us" / Sci-Fi.
+Roberto Rodri created the original activity and scoreboard. The first project also used a Roblox classroom simulation. The earlier web and backend prototypes remain in `frontend/` and `backend/`. The current browser game runs independently of Roblox and those prototypes.
 
----
-
-## ⚙️ Setup & Installation
-
-Sigue estos pasos para desplegar el entorno de desarrollo localmente:
-
-1.  **Clonar el repositorio:**
-    ```bash
-    git clone [https://github.com/Roberto-Rodri/Scoreboard.git](https://github.com/Roberto-Rodri/Scoreboard.git)
-    ```
-2.  **Base de Datos:**
-    * Importa el script `schema.sql` en tu servidor SQL local.
-    * Configura las credenciales en el archivo de conexión del backend.
-3.  **Backend API:**
-    * Asegúrate de que tu servidor web (Apache/Nginx/Python Server) esté corriendo y sea accesible.
-4.  **Roblox:**
-    * Abre el archivo `.rbxl` en Roblox Studio.
-    * Habilita los permisos de **HTTP Requests** en: `Game Settings` > `Security` > `Allow HTTP Requests`.
-    * Actualiza la URL del endpoint en el script `LeaderboardController`.
-
----
-
-## 🎮 Usage Flow
-
-1.  El estudiante participa en el desafío de gramática en inglés.
-2.  Al finalizar, el juez detiene el cronómetro en la **WebApp** e ingresa el `Nickname` del estudiante.
-3.  Al presionar "Guardar", los datos viajan a la nube.
-4.  Automáticamente, en la pantalla gigante (proyectando el juego de **Roblox**), el nombre del estudiante aparece en el tablero de posiciones si su tiempo fue lo suficientemente bueno.
-
----
-
-<div align="center">
-
-**[Explorar Repositorio](https://github.com/Roberto-Rodri/Scoreboard.git)**
-
-Desarrollado con ❤️ por Roberto Rodri
-
-</div>
+This edition was developed with help from OpenAI Codex. The space scene and mode illustrations were generated with OpenAI image generation. [Jersey 10](docs/assets/jersey-10-license.txt) and [Nunito](docs/assets/nunito-license.txt) are bundled under the SIL Open Font License. For more practice, see the British Council’s [lesson on the present perfect simple and continuous](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/present-perfect-simple-continuous).
