@@ -10,7 +10,7 @@ let boardMode
 let scene = 'home'
 let player = ''
 let step = 0
-let answer
+const answers = []
 let cards
 let started
 let elapsed
@@ -18,6 +18,7 @@ let frame
 const picks = new Set()
 
 // Only scores and the sound setting persist. A lesson or a race can run without storage.
+// Retain the original storage keys so returning players keep their scores.
 const memory = new Map()
 let temporary = false
 function read(key, fallback) {
@@ -61,7 +62,7 @@ function beep(notes = [520]) {
 }
 
 function icon(id) {
-  return `<svg class="icon ${id === 'trophy' ? 'pixel' : ''}" aria-hidden="true"><use href="#${id}"/></svg>`
+  return `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`
 }
 
 function soundButton() {
@@ -84,10 +85,12 @@ function render(next, html) {
   scene = next
   const home = scene === 'home'
   const locked = ['running', 'verify', 'ready'].includes(scene)
+  $('.brand').hidden = home
   $('#scores').hidden = locked
   $('#nav').dataset.action = home ? 'help' : locked ? 'quit' : 'home'
   $('#nav').innerHTML = home ? icon('help') + 'How to play' : icon('home') + (locked ? 'Exit' : 'Home')
   screen.className = next
+  delete screen.dataset.result
   screen.innerHTML = html
   window.scrollTo(0, 0)
   screen.focus({ preventScroll: true })
@@ -103,7 +106,7 @@ function home() {
   cancelAnimationFrame(frame)
   player = ''
   render('home', `
-    <h1 class="logo" aria-label="Tense Trek"><span>Tense</span> <span>Trek</span></h1>
+    <h1 class="logo" aria-label="Between Tenses"><span>Between</span> <span>Tenses</span></h1>
     <p class="tagline">Spot the mistakes in the <strong>present perfect continuous</strong>.</p>
     <div class="choose">Choose your mode</div>
     <div class="modes">
@@ -129,27 +132,30 @@ function help() {
 
 function teach() {
   const page = lesson[step]
-  const check = page.answers ? `<div class="practice">${page.answers.map(([text], i) =>
+  const last = step === lesson.length - 1
+  const check = `<div class="practice">${page.answers.map(([text], i) =>
     `<button data-action="answer" data-id="${i}" aria-pressed="false">${text}</button>`).join('')}</div>
-    <div role="status" class="feedback">Take your time. This question isn’t timed.</div>` : ''
-  render('lesson', `<section class="panel reading">
+    <div role="status" class="feedback"></div>`
+  render('lesson', `<div class="guide" aria-hidden="true"></div><section class="panel reading">
     <div class="eyebrow">Online lesson · ${step + 1} of ${lesson.length}</div>
     <h2>${page.title}</h2>${page.body}${check}
     <div class="actions">
       ${button('previous', 'Back', 'secondary')}
-      ${page.answers ? '<button class="primary" data-action="setup" disabled>Continue to game</button>' : button('next', 'Next')}
+      <button class="primary" data-action="${last ? 'setup' : 'next'}" hidden>${last ? 'Continue to game' : 'Next'}</button>
     </div></section>`)
-  if (page.answers && answer !== undefined) showFeedback()
+  screen.dataset.result = 'idle'
+  if (answers[step] !== undefined) showFeedback()
 }
 
 function showFeedback() {
+  const answer = answers[step]
   const [, explanation, correct] = lesson[step].answers[answer]
   document.querySelectorAll('.practice button').forEach((option, i) => {
     option.setAttribute('aria-pressed', i === answer)
   })
   $('.feedback').textContent = explanation
-  $('.feedback').classList.toggle('good', Boolean(correct))
-  $('[data-action="setup"]').disabled = !correct
+  screen.dataset.result = correct ? 'correct' : 'wrong'
+  $('.lesson .actions .primary').hidden = !correct
 }
 
 function setup() {
@@ -168,7 +174,10 @@ function setup() {
     ${physical ? '' : button('review', 'Review lesson', 'text-button')}
   </form>`)
   $('#nickname').value = player
-  if (matchMedia('(pointer: fine)').matches) $('#nickname').select()
+  if (matchMedia('(pointer: fine)').matches) {
+    $('#nickname').focus({preventScroll: true})
+    $('#nickname').select()
+  }
   $('#join').onsubmit = event => {
     event.preventDefault()
     player = $('#nickname').value.trim()
@@ -187,10 +196,11 @@ function buzzer(running) {
   const action = running ? 'Stop' : 'Start'
   render(running ? 'running' : 'ready', `
     <div class="eyebrow">Physical · ${escapeText(player)}</div>
-    <h2>${running ? 'Collect the 3 mistakes' : 'Ready for the buzzer?'}</h2>
+    <h2>${running ? 'Find the 3 mistakes' : 'Ready for the buzzer?'}</h2>
     <div class="clock">00:00.00</div>
-    <button class="buzzer" data-action="buzz">${action}</button>
+    <button class="buzzer" data-action="buzz"><span>${action}</span></button>
     <p>Press the red button or <kbd>Enter</kbd> to ${action.toLowerCase()}.</p>`)
+  screen.classList.add('buzzer-screen')
 }
 
 function start() {
@@ -243,8 +253,19 @@ function pick(node, id) {
 function stop() {
   elapsed = Math.floor((performance.now() - started) / 10) * 10
   cancelAnimationFrame(frame)
-  if (mode === 'physical') selection(true)
-  else results()
+  if (mode === 'online') return results()
+  // Freeze on the press. Leave the depressed cap visible briefly before
+  // teacher verification without adding the animation time to the result.
+  $('.clock').textContent = formatTime(elapsed)
+  beep([392, 262])
+  scene = 'stopped'
+  $('#nav').disabled = true
+  $('.buzzer').disabled = true
+  $('.buzzer').classList.add('is-pressed')
+  setTimeout(() => {
+    $('#nav').disabled = false
+    selection(true)
+  }, 140)
 }
 
 function results() {
@@ -268,6 +289,7 @@ function results() {
       <strong>${card.right}</strong><p>${card.reason}</p></article>`
   }).join('')
   render('results', `<section class="panel">
+    <div aria-hidden="true" class="result-guide ${perfect ? 'celebrating' : ''}"></div>
     <div class="eyebrow">${modes[mode]} · ${escapeText(player)} · ${formatTime(elapsed)}</div>
     <h2>${perfect ? 'All 3 found!' : found + ' of 3 found'}</h2>
     <p>${message}</p>
@@ -299,20 +321,19 @@ const actions = {
   close() { dialog.close() },
   online() {
     mode = 'online'
-    answer = undefined
     actions.review()
   },
   physical() {
     mode = 'physical'
     setup()
   },
-  review() { step = 0; teach() },
+  review() { step = 0; answers.length = 0; teach() },
   next() { step++; teach() },
   previous() { if (step > 0) { step--; teach() } else home() },
   answer(node, id) {
-    answer = id
+    answers[step] = id
     showFeedback()
-    $('.feedback').scrollIntoView({ block: 'nearest' })
+    $('.actions').scrollIntoView({ block: 'nearest' })
   },
   audio() {
     sound = !sound
@@ -321,7 +342,14 @@ const actions = {
     if (sound) beep()
   },
   print: () => window.print(),
-  buzz: () => scene === 'ready' ? start() : stop(),
+  buzz() {
+    if (scene === 'running') return stop()
+    if (scene !== 'ready') return
+    start()
+    const cap = $('.buzzer')
+    cap.classList.add('is-pressed')
+    setTimeout(() => cap.classList.remove('is-pressed'), 140)
+  },
   pick,
   finish: () => scene === 'verify' ? results() : stop(),
   retry() {
@@ -374,6 +402,7 @@ document.addEventListener('keydown', event => {
 })
 
 $('#print-sheet').innerHTML = paperCards.map(card =>
-  `<div><b>Tense Trek <span>${card.id}</span></b><p>${card.text}</p></div>`).join('')
+  `<div><b>Between Tenses <span>${card.id}</span></b><p>${card.text}</p>
+    <span class="print-guide"><img src="assets/guide.svg" alt=""></span></div>`).join('')
 soundButton()
 home()

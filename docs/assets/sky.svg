@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="planet" x2=".8" y2=".7">
+      <stop stop-color="#ffb194"/><stop offset=".55" stop-color="#f074b8"/><stop offset="1" stop-color="#ad53cc"/>
+    </linearGradient>
+    <pattern id="stars" width="424" height="345" patternUnits="userSpaceOnUse">
+      <g fill="#dfc7ff">
+        <circle cx="180" cy="135" r="2"/><circle cx="328" cy="91" r="1"/>
+        <circle cx="70" cy="20" r="2"/><circle cx="65" cy="166" r="2"/>
+        <circle cx="216" cy="39" r="2.7"/><circle cx="346" cy="276" r="3"/>
+        <circle cx="79" cy="291" r="2.8"/><circle cx="226" cy="303" r="1"/>
+        <circle cx="166" cy="216" r="1.5"/><circle cx="390" cy="155" r="2.2"/>
+        <path d="m290 186 3 10 8 2-8 2-3 10-3-10-8-2 8-2zM107 101l2 8 7 2-7 1-2 8-2-8-7-1 7-2z"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#stars)" opacity=".57"/>
+  <g fill="none" stroke="#d681ff" opacity=".25" transform="rotate(-25 620 360)">
+    <ellipse cx="580" cy="390" rx="830" ry="263" stroke-width="2"/>
+    <ellipse cx="580" cy="390" rx="880" ry="276" stroke-dasharray="4 9"/>
+  </g>
+  <g transform="translate(68 686) rotate(-22)">
+    <circle r="134" fill="url(#planet)"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M-73-96Q0-63 115-54M-120-24Q-78-10 76 10" stroke="#ffcbac" stroke-width="19" opacity=".3"/>
+      <path d="M-45-59Q-23-49 45-41" stroke="#ae59cf" stroke-width="6" opacity=".4"/>
+      <path d="M-132-22C-254-4-249 43 0 43S257-8 132-22" stroke="#efa4d4" stroke-width="10"/>
+    </g>
+  </g>
+  <g transform="translate(1266 220)">
+    <circle r="56" fill="#b67ef6"/>
+    <g fill="#9255d2"><circle cx="-25" cy="-8" r="12"/><circle cx="2" cy="21" r="18"/><circle cx="-28" cy="12" r="4"/></g>
+  </g>
+</svg>

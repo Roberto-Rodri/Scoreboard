@@ -1,0 +1,183 @@
+/* A speech bubble next to the three poses in the guide sprite. */
+main.lesson {
+  grid-template-columns: 42% 58%;
+  align-items: center;
+}
+.lesson .guide {
+  width: 91%;
+  aspect-ratio: 460 / 420;
+  background: var(--guide);
+  filter: drop-shadow(0 12px #38067542);
+}
+.lesson[data-result="correct"] .guide { background-position: center }
+.lesson[data-result="wrong"] .guide { background-position: right }
+@media (prefers-reduced-motion: no-preference) {
+  .lesson[data-result="correct"] .guide { animation: cheer .5s ease-out }
+  @keyframes cheer { 45% { transform: translateY(-14px) rotate(-4deg) } }
+}
+
+.lesson .reading {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  border-radius: 48px;
+  padding: 2rem clamp(1.5rem,3.4vw,3rem) 2.4rem;
+  box-shadow: 0 10px var(--ink), inset 0 -8px #efddeb;
+}
+.lesson .reading::after {
+  content: "";
+  position: absolute;
+  background: var(--butter);
+  border: var(--edge);
+  top: 44%;
+  left: -1.3rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-width: 0 0 4px 4px;
+  transform: rotate(45deg);
+  border-radius: 0 0 0 10px;
+}
+.lesson .reading > * { margin: 0 }
+.lesson .reading > * + * { margin-top: 1rem }
+.lesson .reading h2 {
+  font-size: clamp(2rem, 3.8vw, 3.3rem);
+  line-height: 1.05;
+  margin-top: .45rem;
+}
+.lesson .reading p {
+  color: #554475;
+  font-size: clamp(1.13rem, 1.7vw, 1.5rem);
+  line-height: 1.33;
+}
+.lesson .reading p.rule { font-size: 1.13rem }
+.lesson[data-result="wrong"] .rule span { background: #ffdf80; font-weight: 900 }
+.lesson .reading strong { color: var(--ink); font-weight: 1000 }
+.lesson .reading details { font-size: 1rem; color: var(--purple) }
+.lesson summary { cursor: pointer; font-weight: 850 }
+.lesson summary:focus-visible { outline: 3px solid #763dde }
+
+.lesson .timeline, .lesson .model, .lesson .duration {
+  border-radius: 22px;
+  background: #eae2ff;
+  display: grid;
+  align-items: center;
+  padding: .85rem 1.4rem;
+  text-align: center;
+}
+.lesson .timeline {
+  grid-template-columns: auto 1fr auto;
+  font-size: 1rem;
+  font-weight: 850;
+  color: #5b477d;
+}
+.lesson .timeline strong {
+  display: block;
+  font-size: 1.8rem;
+  letter-spacing: -.045em;
+  line-height: 1.2;
+}
+.lesson .track {
+  background: linear-gradient(90deg,#6238bd 50%,transparent 50%) repeat-x left center/14px 4px;
+  position: relative;
+  margin-inline: 1rem;
+}
+.lesson .track::before,.lesson .track::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 8px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--coral);
+  border: 3px solid var(--ink);
+  box-sizing: content-box;
+}
+.lesson .track::before { left: 0 }
+.lesson .track::after { right: 0 }
+.lesson .track span {
+  display: grid;
+  place-items: center;
+  width: fit-content;
+  min-width: 51px;
+  margin: auto;
+  height: 51px;
+  padding-inline: 12px;
+  background: #ffdc6a;
+  color: var(--ink);
+  border: var(--edge);
+  border-radius: 28px;
+  font-size: 1.44rem;
+  font-weight: 1000;
+}
+.lesson:not([data-result="correct"]) .reading .solution,
+.lesson[data-result="correct"] .reading .prompt { display: none }
+
+.lesson .model {
+  display: block;
+  font-size: clamp(1.1rem, 1.85vw, 1.6rem);
+  padding-inline: .4rem;
+}
+.lesson .model b { display: inline-block; padding: .1em .32em; border-radius: .4em }
+.lesson .model b:first-child { background: var(--mint) }
+.lesson .model b:nth-child(2) { background: #ffdf80 }
+.lesson .model b:last-child { background: #ffb9af }
+.lesson .reading .blank { text-align: center; color: var(--ink); font-weight: 900; font-size: 1.45rem }
+.lesson .blank strong { background: var(--mint); padding-inline: .2em; border-radius: .3em }
+.lesson .duration { grid-template-columns: 1fr 1fr; padding: .55rem; font-size: 1.2rem }
+.lesson .duration span + span { border-left: 2px solid #bcabe5 }
+.lesson .duration small { display: block; color: #5b477d; font-size: .95rem }
+
+.lesson .practice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.lesson .practice button {
+  border-radius: 21px;
+  padding: .65rem .5rem;
+  font-size: clamp(1.15rem,2vw,1.63rem);
+}
+.lesson .practice button:focus-visible { outline-color: #763dde; outline-offset: 5px }
+.lesson .practice [aria-pressed="true"] { box-shadow: 0 1px var(--ink), inset 0 -4px #26155120; transform: translateY(4px) }
+.lesson[data-result="correct"] .practice [aria-pressed="true"] { background: var(--ink); color: var(--mint) }
+.lesson[data-result="correct"] .practice [aria-pressed="true"]::before { content: "✓ " }
+.lesson[data-result="wrong"] .practice [aria-pressed="true"] { background: var(--coral) }
+.lesson[data-result="wrong"] .practice [aria-pressed="true"]::before { content: "× " }
+.lesson .reading .feedback { font-size: 1.06rem; text-align: center; font-weight: 850; color: var(--purple); line-height: 1.32 }
+.lesson .reading .actions { justify-content: space-between }
+.lesson .duration + .practice { grid-template-columns: 1fr; gap: .85rem }
+.lesson .duration + .practice button { font-size: 1.15rem; padding: .6rem .75rem; line-height: 1.25; font-weight: 850 }
+.lesson .reading:has(.duration) h2 { font-size: clamp(1.8rem,3vw,2.7rem) }
+
+@media (max-height: 800px) and (min-width: 701px) {
+  main.lesson { padding-block: 12px 28px }
+  .lesson .reading { padding-block: 1.25rem 1.6rem }
+  .lesson .reading > * + * { margin-top: .8rem }
+  .lesson .reading h2 { font-size: min(3.7vw, 6vh); margin-top: .35rem }
+  .lesson .reading p { font-size: 1.18rem }
+  .lesson .practice button { padding-block: .4rem }
+  .lesson .duration + .practice button { padding-block: .45rem }
+  .lesson .reading .feedback { font-size: 1rem }
+}
+@media (max-width: 1000px) {
+  main.lesson { grid-template-columns: 36% 64% }
+  .lesson .reading { padding-inline: 1.4rem }
+  .lesson .timeline { padding-inline: .75rem }
+  .lesson .track { margin-inline: .5rem }
+  .lesson .timeline strong { font-size: 1.35rem }
+}
+@media (max-width: 700px) {
+  main.lesson { grid-template-columns: 1fr; padding-block: .5rem 2rem }
+  .lesson .guide { width: min(49vw, 23vh); margin: 0 auto 1.5rem }
+  .lesson .reading { padding: 1.2rem 1rem 1.5rem; border-radius: 30px }
+  .lesson .reading::after { top: -14px; left: 50%; width: 22px; height: 22px; transform: translateX(-50%) rotate(135deg) }
+  .lesson .reading h2, .lesson .reading:has(.duration) h2 { font-size: clamp(1.6rem, 7.5vw, 2rem) }
+  .lesson .reading p,.lesson .reading p.rule { font-size: 1.06rem }
+  .lesson .timeline, .lesson .duration { font-size: .95rem; border-radius: 16px; padding: .6rem }
+  .lesson .track span { font-size: 1rem; height: 35px; min-width: 35px; border-width: 3px; padding-inline: .4rem }
+  .lesson .track::before,.lesson .track::after { width: 6px; height: 6px; top: calc(50% - 5px); border-width: 2px }
+  .lesson .practice { gap: .65rem }
+  .lesson .practice button { font-size: 1.1rem; border-width: 3px; padding: .65rem .15rem; border-radius: 15px }
+  .lesson .duration + .practice button,.lesson .reading .feedback { font-size: 1rem }
+  .lesson .reading .actions > button { width: auto; padding-inline: .9rem }
+}

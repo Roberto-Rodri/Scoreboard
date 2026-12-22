@@ -1,6 +1,21 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { paperCards, onlineCards, evaluate, bestTimes, formatTime } from '../docs/game.mjs'
+import { lesson } from '../docs/lesson.mjs'
+
+test('each lesson question has one way forward and feedback for every choice', () => {
+  const correctAnswers = ['Two hours', 'have', 'Sam has been building a robot since noon.']
+  assert.equal(lesson.length, correctAnswers.length)
+  lesson.forEach(({ answers }, step) => {
+    const correct = answers.filter(([, , accepted]) => accepted)
+    assert.deepEqual(correct.map(([choice]) => choice), [correctAnswers[step]])
+    assert.ok(answers.length >= 2)
+    for (const [choice, feedback] of answers) {
+      assert.ok(choice.trim())
+      assert.ok(feedback.trim())
+    }
+  })
+})
 
 test('paper deck IDs match the teacher check', () => {
   assert.deepEqual(paperCards.filter(c => c.incorrect).map(c => c.id), [2, 4, 9])

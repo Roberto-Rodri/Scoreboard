@@ -1,36 +1,46 @@
-// The facilitator gives the lesson in person. Only the online route uses these pages.
+// Only the online game plays this lesson. The facilitator teaches it in person.
 export const lesson = [
   {
-    title: 'When did it start?',
+    title: 'How long has Maya been reading?',
     body: `
-      <p>It’s 5 o’clock. Maya started reading at 3 and she’s still reading. How can we say how long she’s been reading?</p>
-      <div class="timeline" role="img" aria-label="Reading from 3 pm to now, 5 pm, a total of two hours">
-        <span>3 pm</span><strong>2 hours</strong><span>5 pm</span>
-        <div></div>
-        <span>Started</span><span>Now</span>
+      <p>Maya started reading at three. It’s five now, and she’s still reading.</p>
+      <div class="timeline">
+        <div><strong>3 pm</strong>Started</div>
+        <div class="track" aria-hidden="true"><span class="prompt">?</span><span class="solution">2 hours</span></div>
+        <div><strong>5 pm</strong>Now</div>
       </div>
-      <p class="example">Maya <b>has been reading</b> for two hours.</p>
-      <p>How many pages has Maya read? We don’t know. The <strong>present perfect continuous</strong> focuses on the activity, which started in the past and continues now.</p>
-      <p class="aside">The activity can also have just stopped. Imagine seeing muddy shoes and asking, “Have you been hiking?”</p>`
-  },
-  {
-    title: 'Build the sentence',
-    body: `
-      <div class="formula"><b>have / has</b> + <em>been</em> + <strong>verb-ing</strong></div>
-      <p>Use <b>have</b> with <strong>I, you, we, they</strong> and plural nouns.</p>
-      <p class="example">They <b>have</b> <em>been</em> <strong>practicing</strong> for an hour.</p>
-      <p>Use <b>has</b> with <strong>he, she, it</strong> and singular nouns.</p>
-      <p class="example">Maya <b>has</b> <em>been</em> <strong>reading</strong> since 3 pm.</p>
-      <p><strong>For</strong> tells us how long (two hours). <strong>Since</strong> tells us when the activity started (3 pm).</p>`
-  },
-  {
-    title: 'Try it first',
-    body: `
-      <p>Sam started building a robot at noon. It’s 2 pm and he’s still working. Which sentence describes his afternoon?</p>`,
+      <details><summary>What if the activity just stopped?</summary>
+        We can still use this tense when we can see a result. “Your shoes are muddy! Have you been hiking?”
+      </details>`,
     answers: [
-      ['Sam has building a robot for two hours.', 'A word is missing. Put “been” after “has” before the action ending in -ing.'],
-      ['Sam has been building a robot since noon.', 'Exactly! Sam is one person, so use “has been building”. Noon is the starting point. You could also say “for two hours”.', true],
-      ['Sam has been building a robot since two hours.', '“Two hours” is a length of time. Use “for” with a length of time or “since” with a starting point.']
+      ['Two hours', 'Maya has been reading for two hours. We know how long she’s been reading. We don’t know how many pages she’s read.', true],
+      ['Five hours', 'Five o’clock is the time now. Count from three to four, then from four to five. How many hours is that?']
+    ]
+  },
+  {
+    title: 'Which word goes after “we”?',
+    body: `
+      <p>The <strong>present perfect continuous</strong> focuses on an activity. Maya started in the past and is still reading now.</p>
+      <div class="model">Maya <b>has</b> <b>been</b> <b>reading</b>.</div>
+      <p class="rule">Use <strong>has</strong> with he, she, it or a singular noun. Use <strong>have</strong> with I, you, <span>we</span>, they or a plural noun.</p>
+      <p class="blank">We <span class="prompt" aria-label="blank">___</span><strong class="solution">have</strong> been reading.</p>`,
+    answers: [
+      ['have', 'We have been reading. Use have or has, then been, then the verb ending in -ing.', true],
+      ['has', 'Maya takes “has”. Imagine you’re reading together. Which group includes “we”?']
+    ]
+  },
+  {
+    title: 'Which sentence describes Sam’s afternoon?',
+    body: `
+      <p>Sam started building a robot at noon. It’s two o’clock, and he’s still working.</p>
+      <div class="duration">
+        <span><strong>For</strong> two hours<small>How long</small></span>
+        <span><strong>Since</strong> noon<small>Starting point</small></span>
+      </div>`,
+    answers: [
+      ['Sam has building a robot for two hours.', 'What comes between “has” and “building”?'],
+      ['Sam has been building a robot since noon.', 'Yes! Noon is the starting point. You could also say “Sam has been building a robot for two hours.”', true],
+      ['Sam has been building a robot since two hours.', 'Two hours is a length of time. Try “for” with a duration or “since” with a starting point.']
     ]
   }
 ]

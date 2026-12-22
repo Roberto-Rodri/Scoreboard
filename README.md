@@ -1,18 +1,18 @@
-# Tense Trek
+# Between Tenses
 
-[Play Tense Trek](https://roberto-rodri.github.io/Scoreboard/) · [Print the nine sentence cards](output/pdf/tense-trek-cards.pdf) · [Read the teaching script](LESSON.md)
+[Play Between Tenses](https://roberto-rodri.github.io/Scoreboard/) · [Print the nine sentence cards](output/pdf/between-tenses-cards.pdf) · [Read the teaching script](LESSON.md)
 
-Can you spot three grammar mistakes in nine sentences? Tense Trek is an English learning game about the **present perfect continuous**. Play in a browser or gather around a table with a teacher, printed cards and a red button.
+Can you spot three grammar mistakes in nine sentences? Between Tenses is an English learning game about the **present perfect continuous**. Play in a browser or gather around a table with a teacher, printed cards and a red button.
 
 The game started at an English fair. After a short lesson, students pressed a physical button, searched for incorrect sentences and pressed the button again to stop the timer. The fastest players won prizes. This edition keeps that classroom challenge and adds a way to learn and play independently.
 
 ## What learners practice
 
-A learner can recite *have or has + been + verb-ing* and still overlook the gap in “We have waiting since noon.” In Tense Trek, learners read complete sentences, identify mistakes and explain how to repair them. Only a round with all three mistakes found qualifies for the leaderboard.
+A learner can recite *have or has + been + verb-ing* and still overlook the gap in “We have waiting since noon.” In Between Tenses, learners read complete sentences, identify mistakes and explain how to repair them. Only a round with all three mistakes found qualifies for the leaderboard.
 
 ## Play online
 
-1. Choose **Online**. Follow Maya’s reading timeline, learn when to use *for* and *since*, and try an untimed question. Each answer includes feedback.
+1. Choose **Online**. The computer guide asks three untimed questions about Maya’s reading time, *have* or *has*, and *for* or *since*. You can use the hints and try again.
 2. Enter a nickname and choose **Start round**. The timer starts when the nine sentences appear.
 3. Select three incorrect sentences. Select a sentence again to change your mind. Press **Finish** to stop the clock.
 4. Review the corrections and explanations, then try another shuffled round.
@@ -20,8 +20,8 @@ A learner can recite *have or has + been + verb-ing* and still overlook the gap 
 ## Run a classroom event
 
 1. Choose **Physical** and print the cards on Letter or A4 paper. Cut along the lines. Keep each number with its sentence.
-2. Teach the tense in person. A [one-minute script and answer key](LESSON.md) are available for the facilitator. The app skips the online lesson in this mode.
-3. Connect a USB button configured to send **Enter**. A keyboard or the on-screen button also works. Use the same computer and browser for the event.
+2. Teach the tense in person using the [short script and answer key](LESSON.md). The app skips the online lesson in this mode.
+3. Connect a USB button configured to send **Enter**. A keyboard or the on-screen red button also works. Use the same computer and browser for the event.
 4. Spread all nine cards face up. Enter a unique nickname and choose **Get ready**. Wait for the player to press the red button before timing begins.
 5. The player presses once, collects three cards with mistakes and presses again. The clock stops immediately.
 6. Select the three numbers the player handed in and choose **Check cards**. Ask the player to say one correction aloud. Return and shuffle the cards before the next turn.
@@ -48,4 +48,6 @@ GitHub Pages serves `/docs` on the `codex/tense-trek` branch. The lesson lives i
 
 Roberto Rodri created the original activity and scoreboard. The first project also used a Roblox classroom simulation. The earlier web and backend prototypes remain in `frontend/` and `backend/`. The current browser game runs independently of Roblox and those prototypes.
 
-This edition was developed with help from OpenAI Codex. The space scene and mode illustrations were generated with OpenAI image generation. [Jersey 10](docs/assets/jersey-10-license.txt) and [Nunito](docs/assets/nunito-license.txt) are bundled under the SIL Open Font License. For more practice, see the British Council’s [lesson on the present perfect simple and continuous](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/present-perfect-simple-continuous).
+This edition was developed with help from OpenAI Codex, including the original SVG illustrations of the computer guide, red buzzer and sky. The game uses [Nunito](docs/assets/nunito-license.txt). The earlier artwork made with OpenAI image generation and the [Jersey 10](docs/assets/jersey-10-license.txt) font remain in the repository. Both fonts use the SIL Open Font License.
+
+For more practice, see the British Council’s [lesson on the present perfect simple and continuous](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/present-perfect-simple-continuous).

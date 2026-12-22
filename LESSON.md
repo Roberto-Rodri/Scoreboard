@@ -1,22 +1,40 @@
 # Present perfect continuous
 
-## One-minute explanation
+## Classroom explanation
 
-Use this script for a classroom introduction or a short recording for online learners. Pause after the questions so learners can answer.
+Draw a timeline from 3 pm to 5 pm. Read the questions aloud and pause for answers. The online guide asks the same three questions.
 
-> Imagine Maya opened a book at three. It’s five now, and she’s still reading. How long has she been reading?
->
-> Two hours. We can say, “Maya **has been reading for two hours**.” Do we know how many pages she’s read? No. We’re focusing on the activity and how long it’s been going on.
->
-> Listen for three parts. **Has**, then **been**, then the action ending in **-ing**. Maya **has been reading**. If we join her, we say, “We **have been reading**.”
->
-> Use **for** with the length of time, *for two hours*. Use **since** with the starting point, *since three o’clock*.
->
-> Sometimes the activity has just ended. If I walk in with muddy shoes, you might ask, “Have you been hiking?”
->
-> Now listen to this. “I have playing football for an hour.” What’s missing?
->
-> **Been**. “I have **been** playing football for an hour.” Now it’s your turn to find the mistakes.
+### 1. How long?
+
+> Maya started reading at three. It’s five now, and she’s still reading. How long has she been reading?
+
+Offer *two hours* or *five hours*. If learners choose five, count the hours together on the timeline.
+
+> Two hours! Maya **has been reading for two hours**. We know how long she’s been reading. We don’t know how many pages she’s read. Here, the present perfect continuous describes an activity that started in the past and is still happening now.
+
+### 2. Have or has?
+
+> Listen for three parts. Maya **has** … **been** … **reading**. Use *has* with he, she or it. Use *have* with I, you, we or they. Imagine I’m reading with Maya. Which word goes after *we*?
+
+Write “We ___ been reading.” Offer *have* or *has*.
+
+> We **have been reading**. We can say *for two hours* or *since three o’clock*. *For* tells us how long. *Since* tells us when we started.
+
+### 3. For or since?
+
+> Sam started building a robot at noon. It’s two o’clock, and he’s still working. Which sentence describes Sam’s afternoon?
+
+Read all three choices before revealing the answer.
+
+1. Sam has building a robot for two hours.
+2. Sam has been building a robot since noon.
+3. Sam has been building a robot since two hours.
+
+If learners choose the first sentence, ask what comes between *has* and *building*. For the third, ask whether *two hours* is a starting point or a duration.
+
+> Sam has been building a robot **since noon**. We could also say *for two hours*. Now you’re ready to spot the mistakes!
+
+An optional example shows how this tense also describes a recently finished activity with a visible result. “Your shoes are muddy! Have you been hiking?”
 
 ## Facilitator’s answer key
 

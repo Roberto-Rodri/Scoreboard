@@ -1,0 +1,199 @@
+/* Pick sentences on screen or enter the numbers from the printed cards. */
+main:has(.grid) {
+  max-width: 1050px;
+  padding-block: 20px 36px;
+  text-align: left;
+}
+.game-heading, .controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.game-heading::before {
+  content: "";
+  flex: none;
+  width: 82px;
+  aspect-ratio: 460 / 420;
+  background: var(--guide);
+}
+.game-heading > div:first-child { flex: 1; min-width: 0 }
+.game-heading .eyebrow {
+  margin: 0 0 4px;
+  color: var(--mint);
+  overflow-wrap: anywhere;
+}
+.game-heading h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.125rem);
+  line-height: 1.05;
+  text-shadow: 0 5px var(--ink);
+}
+.game-heading .clock {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 1000;
+  line-height: 1;
+  color: #ffec95;
+  text-shadow: 0 .055em var(--ink);
+  white-space: nowrap;
+}
+.game-heading + p {
+  margin: .65rem 0 0;
+  color: var(--butter);
+  text-shadow: 0 2px 2px #341258;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-block: 23px 28px;
+}
+.grid button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  min-height: 105px;
+  padding: 15px 16px;
+  border: var(--edge);
+  border-radius: 21px;
+  box-shadow: 0 6px var(--ink), inset 0 -5px #26155120;
+  background: var(--butter);
+  color: var(--ink);
+  text-align: left;
+  font-size: 1.1875rem;
+  line-height: 1.28;
+  font-weight: 850;
+  scroll-margin-block: 1rem 7rem;
+}
+.grid .number {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  color: #462687;
+  background: #e8deff;
+  font-weight: 1000;
+}
+.grid .icon {
+  display: none;
+  position: absolute;
+  right: -7px;
+  top: -9px;
+  width: 32px;
+  height: 32px;
+  padding: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: white;
+}
+.grid button[aria-pressed="true"] { background: var(--mint) }
+.grid [aria-pressed="true"] .number { background: white }
+.grid [aria-pressed="true"] .icon { display: block }
+.grid.numbers { width: min(100%, 30rem); margin-inline: auto }
+.grid.numbers button { justify-content: center; min-height: 80px; padding: .6rem }
+.grid.numbers .number { font-size: 2rem; width: 48px; height: 48px }
+.controls { font-weight: 900 }
+.controls #count {
+  color: var(--butter);
+  background: var(--ink);
+  padding: 8px 18px;
+  border-radius: 30px;
+}
+.controls button { min-width: 165px }
+.controls button:disabled { background: #cfb7ee; color: #5a3d84; opacity: 1 }
+
+@media (max-height: 760px) and (min-width: 901px) {
+  .grid { gap: 16px; margin-block: 18px 24px }
+  .grid button { min-height: 96px; padding-block: 11px }
+}
+@media (max-width: 900px) {
+  .grid:not(.numbers) { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .grid button { min-height: 88px; padding: 12px; font-size: 1.0625rem }
+}
+@media (max-width: 680px) {
+  .game-heading { flex-wrap: wrap; gap: 10px }
+  .game-heading::before { width: 50px }
+  .game-heading > div:first-child { flex-basis: calc(100% - 60px) }
+  .game-heading h2 { font-size: 1.7rem; text-shadow: 0 3px var(--ink) }
+  .game-heading .clock { font-size: 1.75rem }
+  .game-heading + p { font-size: 1rem }
+  .grid { margin-block: 18px; gap: 13px }
+  .grid:not(.numbers) { grid-template-columns: minmax(0, 1fr) }
+  .grid button { min-height: 74px; font-size: 1rem; border-width: 3px; gap: 10px }
+  .grid.numbers button { min-height: 64px }
+  .grid.numbers .number { font-size: 1.5rem; width: 37px; height: 37px }
+  .controls {
+    position: sticky;
+    bottom: 8px;
+    z-index: 1;
+    background: #341968;
+    border-radius: 21px;
+    font-size: 1rem;
+    padding: 11px 11px 15px;
+    gap: 8px;
+  }
+  .controls #count { background: none; padding: 0 }
+  .controls button { min-width: 0; padding: 8px 14px; font-size: 1rem }
+}
+
+/* One sheet on A4 and US Letter. The guide stays visible with background printing off. */
+#print-sheet { display: none }
+@page { size: portrait; margin: 10mm }
+@media print {
+  :root { color-scheme: light }
+  body { display: block; background: white; margin: 0; min-height: 0; color: black }
+  body::before, body::after, header, main, dialog { display: none }
+  #print-sheet {
+    display: grid;
+    margin: auto;
+    max-width: 190mm;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, 78mm);
+  }
+  #print-sheet div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 5mm;
+    break-inside: avoid;
+    border: 1px dashed #777;
+  }
+  #print-sheet b {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 2mm;
+    border-bottom: 1.5pt dotted #888;
+    letter-spacing: -.05em;
+    font: 1000 14pt/1.2 Nunito, sans-serif;
+  }
+  #print-sheet b span {
+    display: grid;
+    place-items: center;
+    width: 9mm;
+    height: 9mm;
+    font-size: 16pt;
+    border: 1.5pt solid;
+    border-radius: 2.5mm;
+    transform: rotate(-5deg);
+  }
+  #print-sheet p {
+    margin: 6mm 0 3mm;
+    color: black;
+    font: 750 16pt/1.28 Nunito, sans-serif;
+  }
+  #print-sheet .print-guide {
+    margin-top: auto;
+    width: 13mm;
+    aspect-ratio: 460 / 420;
+    overflow: hidden;
+    filter: grayscale(1);
+  }
+  #print-sheet img { display: block; width: 300%; max-width: none }
+}
