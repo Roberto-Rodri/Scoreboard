@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { paperCards, onlineCards, evaluate, bestTimes, formatTime } from '../docs/game.mjs'
+import { deckVersion, target, paperCards, onlineCards, evaluate, bestTimes, formatTime } from '../docs/game.mjs'
 import { lesson } from '../docs/lesson.mjs'
 
 test('each lesson question has one way forward and feedback for every choice', () => {
@@ -17,28 +17,84 @@ test('each lesson question has one way forward and feedback for every choice', (
   })
 })
 
-test('paper deck IDs match the teacher check', () => {
-  assert.deepEqual(paperCards.filter(c => c.incorrect).map(c => c.id), [2, 4, 9])
-  assert.deepEqual(evaluate(paperCards, new Set([9, 2, 4])), { perfect: true, found: 3 })
-  assert.deepEqual(evaluate(paperCards, new Set([1, 2, 4])), { perfect: false, found: 2 })
-  assert.equal(evaluate(paperCards, new Set([9, 2, 4, 3])).perfect, false)
+test('the numbered deck matches the approved printout and teacher key', () => {
+  assert.equal(deckVersion, 'present-perfect-continuous-v1')
+  assert.equal(target, 3)
+  // The optional third field is the teacher's correction for a deliberate mistake.
+  const approved = [
+    [1, 'I have been training for two weeks.'],
+    [2, 'Mia have been reading for an hour.', 'Mia has been reading for an hour.'],
+    [3, 'She has been painting all morning.'],
+    [4, 'We have waiting since noon.', 'We have been waiting since noon.'],
+    [5, 'They have been working for three hours.'],
+    [6, 'He has been fixing the radio all day.'],
+    [7, 'We have been hiking for three hours.'],
+    [8, 'It has been raining since midnight.'],
+    [9, 'Leo has been play football all afternoon.', 'Leo has been playing football all afternoon.']
+  ]
+  assert.equal(paperCards.length, approved.length)
+  approved.forEach(([id, text, correction], i) => {
+    const card = paperCards[i]
+    assert.equal(card.id, id)
+    assert.equal(card.text, text)
+    assert.equal(card.incorrect, correction !== undefined)
+    assert.equal(card.right, correction ?? text)
+    assert.ok(card.reason.trim())
+  })
+  const mistakes = paperCards.filter(card => card.incorrect)
+  assert.equal(new Set(mistakes.map(card => card.reason)).size, 3)
 })
 
-test('each round has nine distinct prompts, three mistakes and a reason for each correction', () => {
-  const paper = JSON.stringify(paperCards)
-  for (const cards of [paperCards, ...Array.from({ length: 100 }, onlineCards)]) {
-    assert.equal(cards.length, 9)
-    assert.deepEqual(cards.map(c => c.id), [1, 2, 3, 4, 5, 6, 7, 8, 9])
-    assert.equal(new Set(cards.map(c => c.right)).size, 9)
-    const errors = cards.filter(c => c.incorrect)
-    assert.equal(errors.length, 3)
-    assert.equal(new Set(errors.map(c => c.reason)).size, 3)
-    for (const card of cards) {
-      assert.equal(card.text !== card.right, card.incorrect)
-      assert.ok(card.reason.length > 0)
-    }
+// Keep the random source predictable only during the synchronous shuffle.
+function deal(sample) {
+  const random = Math.random
+  try {
+    Math.random = () => sample
+    return onlineCards()
+  } finally {
+    Math.random = random
   }
-  assert.equal(JSON.stringify(paperCards), paper)
+}
+
+test('each online shuffle changes only positions and leaves the printed deck intact', () => {
+  const printed = structuredClone(paperCards)
+  const orders = new Set()
+  let previous
+  for (let i = 0; i < 100; i++) {
+    const cards = deal(i / 100)
+    assert.notEqual(cards, paperCards)
+    assert.notEqual(cards, previous)
+    orders.add(cards.map(card => card.id).join(','))
+    assert.deepEqual([...cards].sort((a, b) => a.id - b.id), printed)
+    assert.deepEqual(paperCards, printed)
+    previous = cards
+  }
+  assert.ok(orders.size > 1)
+})
+
+test('both modes score every selection identically and only 2, 4 and 9 qualify', () => {
+  const online = deal(0)
+  let triples = 0
+  let nearMisses = 0
+  let winners = 0
+  // Enumerate the 512 subsets, including incomplete picks and extra cards.
+  for (let mask = 0; mask < 2 ** 9; mask++) {
+    const picks = new Set()
+    for (let id = 1; id <= 9; id++) {
+      if (mask & (1 << (id - 1))) picks.add(id)
+    }
+    const found = [2, 4, 9].filter(id => picks.has(id)).length
+    const perfect = picks.size === 3 && found === 3
+    const expected = { found, perfect }
+    assert.deepEqual(evaluate(paperCards, picks), expected)
+    assert.deepEqual(evaluate(online, picks), expected)
+    if (picks.size === 3) triples++
+    if (picks.size === 3 && found === 2) nearMisses++
+    if (perfect) winners++
+  }
+  assert.equal(triples, 84)
+  assert.equal(nearMisses, 18)
+  assert.equal(winners, 1)
 })
 
 test('rank the ten fastest distinct nicknames, retaining ties in arrival order', () => {

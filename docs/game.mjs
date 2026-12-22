@@ -1,79 +1,42 @@
-// Each group teaches one rule. The first three groups supply the fixed paper errors.
-const groups = [
-  {
-    reason: 'Use has with a single person or thing. Use have with I, you, we, they and plural nouns.',
-    pairs: [
-      ['Mia have been reading for an hour.', 'Mia has been reading for an hour.'],
-      ['The pilots has been flying since dawn.', 'The pilots have been flying since dawn.'],
-      ['He have been fixing the radio all day.', 'He has been fixing the radio all day.'],
-      ['We has been tracking the storm for hours.', 'We have been tracking the storm for hours.']
-    ]
-  },
-  {
-    reason: 'Put been between have or has and the verb ending in -ing.',
-    pairs: [
-      ['We have waiting since noon.', 'We have been waiting since noon.'],
-      ['She has be painting all morning.', 'She has been painting all morning.'],
-      ['I have being cooking for an hour.', 'I have been cooking for an hour.'],
-      ['The stars have shining all night.', 'The stars have been shining all night.']
-    ]
-  },
-  {
-    reason: 'After have been or has been, use the -ing form of the action verb.',
-    pairs: [
-      ['Leo has been play football all afternoon.', 'Leo has been playing football all afternoon.'],
-      ['I have been study since breakfast.', 'I have been studying since breakfast.'],
-      ['They have been work for three hours.', 'They have been working for three hours.'],
-      ['It has been rain since midnight.', 'It has been raining since midnight.']
-    ]
-  },
-  {
-    reason: 'Use “since” for a starting point and “for” for a length of time.',
-    pairs: [
-      ['I have been training since two weeks.', 'I have been training for two weeks.'],
-      ['She has been drawing for noon.', 'She has been drawing since noon.'],
-      ['We have been hiking since three hours.', 'We have been hiking for three hours.'],
-      ['He has been running for 8 a.m.', 'He has been running since 8 a.m.']
-    ]
-  }
-]
+// Card numbers are part of the printed deck. Keep them stable when shuffling.
+export const deckVersion = 'present-perfect-continuous-v1'
+export const target = 3
 
-function sentence(group, index, incorrect) {
-  const [wrong, right] = group.pairs[index]
-  return { text: incorrect ? wrong : right, right, reason: group.reason, incorrect }
+function card(id, text, reason, right = text) {
+  return Object.freeze({ id, text, right, reason, incorrect: text !== right })
 }
 
-function numberCards(cards) {
-  return cards.map((card, i) => ({ ...card, id: i + 1 }))
-}
-
-// Never shuffle these IDs. A set printed today must work again tomorrow.
-export const paperCards = numberCards([
-  sentence(groups[3], 0, false), sentence(groups[0], 0, true), sentence(groups[1], 1, false),
-  sentence(groups[1], 0, true), sentence(groups[2], 2, false), sentence(groups[0], 2, false),
-  sentence(groups[3], 2, false), sentence(groups[2], 3, false), sentence(groups[2], 0, true)
+export const paperCards = Object.freeze([
+  card(1, 'I have been training for two weeks.',
+    '“Two weeks” tells us how long the training has lasted, so we use “for”.'),
+  card(2, 'Mia have been reading for an hour.',
+    'Use “has” with he, she, it or a singular noun like Mia. Use “have” with I, you, we, they or a plural noun.',
+    'Mia has been reading for an hour.'),
+  card(3, 'She has been painting all morning.',
+    '“She” takes “has”, so “she has been painting” is correct.'),
+  card(4, 'We have waiting since noon.',
+    'Put “been” between “have” and “waiting”.',
+    'We have been waiting since noon.'),
+  card(5, 'They have been working for three hours.',
+    'Use “have” with “they” and “for” with a duration like three hours.'),
+  card(6, 'He has been fixing the radio all day.',
+    '“He” takes “has”, and “fixing” is the -ing form of “fix”.'),
+  card(7, 'We have been hiking for three hours.',
+    '“For three hours” tells us how long we’ve been hiking.'),
+  card(8, 'It has been raining since midnight.',
+    'Use “since” because midnight is when the rain started.'),
+  card(9, 'Leo has been play football all afternoon.',
+    'After “has been”, add -ing to “play” to make “playing”.',
+    'Leo has been playing football all afternoon.')
 ])
 
-function shuffle(items) {
-  const result = [...items]
+export function onlineCards() {
+  const result = [...paperCards]
   for (let i = result.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
     ;[result[i], result[j]] = [result[j], result[i]]
   }
   return result
-}
-
-export const target = 3
-
-export function onlineCards() {
-  const errors = []
-  const correct = []
-  for (const group of shuffle(groups)) {
-    const indices = shuffle(group.pairs.map((_, i) => i))
-    if (errors.length < target) errors.push(sentence(group, indices.pop(), true))
-    for (const index of indices) correct.push(sentence(group, index, false))
-  }
-  return numberCards(shuffle([...errors, ...shuffle(correct).slice(0, paperCards.length - target)]))
 }
 
 export function evaluate(cards, picks) {

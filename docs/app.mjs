@@ -123,10 +123,10 @@ function home() {
 
 function help() {
   modal('How to play', `
-    <p>Find the <strong>three sentences with mistakes</strong> out of nine. Only rounds with all three correct picks make the leaderboard.</p>
-    <h3>Online</h3><p>Start with a short lesson. When you’re ready, start the timer, select three sentences and press <strong>Finish</strong>.</p>
-    <h3>Physical</h3><p>Print the cards and spread them out. The teacher explains the tense. Press the red button to start, collect three cards, then press it again to stop. The teacher checks the card numbers.</p>
-    <p class="aside">A keyboard’s Enter key also works as the buzzer.</p>
+    <p>Both modes use the same nine cards. Find the <strong>three sentences with mistakes</strong> to qualify for the leaderboard.</p>
+    <p>After the lesson, enter a nickname and choose <strong>Get ready</strong>. Press the red button or <kbd>Enter</kbd> to start.</p>
+    <h3>Online</h3><p>Learn with the guide. Select three cards on screen and press <strong>Finish</strong> to stop the clock.</p>
+    <h3>Physical</h3><p>Learn with your teacher. Collect three printed cards and press the buzzer again to stop the clock. Your teacher checks the numbers.</p>
     ${button('close', 'Got it')}`)
 }
 
@@ -163,14 +163,14 @@ function setup() {
   render('setup', `<form class="panel" id="join">
     <div class="eyebrow">${modes[mode]} mode</div>
     <h2>${physical ? 'Set up the cards' : 'Ready to play?'}</h2>
-    ${physical ? `<p>Teach the present perfect continuous, then spread the nine printed cards face up. Connect a buzzer that sends <kbd>Enter</kbd> or use the keyboard.</p>
+    ${physical ? `<p>Teach the tense, then shuffle the nine cards and cover them until the first press. Use a button that sends <kbd>Enter</kbd> or the keyboard.</p>
       ${button('print', icon('print') + 'Print 9 cards', 'secondary')}
-      <p>Collect the three cards with mistakes between the two buzzer presses. Keep them for the teacher to check.</p>`
-    : `<p>Select the <strong>three sentences with mistakes</strong>. Press Finish to stop the clock. Only a perfect round earns a place on the leaderboard.</p>`}
+      <p>Press <strong>Start</strong>, collect the three cards with mistakes and press <strong>Stop</strong>. Hand the cards to your teacher.</p>`
+    : `<p>Press <strong>Start</strong> to reveal nine shuffled cards. Select the <strong>three sentences with mistakes</strong>, then press <strong>Finish</strong> to stop the clock.</p>`}
     <label for="nickname">Player nickname</label>
     <input id="nickname" name="nickname" autocomplete="off" placeholder="Enter a nickname" required maxlength="20">
     <p class="aside">Choose a nickname to keep your name private. Scores stay in this browser.</p>
-    <button type="submit" class="primary">${physical ? 'Get ready' : 'Start round'}</button>
+    <button type="submit" class="primary">Get ready</button>
     ${physical ? '' : button('review', 'Review lesson', 'text-button')}
   </form>`)
   $('#nickname').value = player
@@ -187,15 +187,15 @@ function setup() {
       return
     }
     picks.clear()
-    if (physical) buzzer(false)
-    else start()
+    cards = physical ? paperCards : onlineCards()
+    buzzer(false)
   }
 }
 
 function buzzer(running) {
   const action = running ? 'Stop' : 'Start'
   render(running ? 'running' : 'ready', `
-    <div class="eyebrow">Physical · ${escapeText(player)}</div>
+    <div class="eyebrow">${modes[mode]} · ${escapeText(player)}</div>
     <h2>${running ? 'Find the 3 mistakes' : 'Ready for the buzzer?'}</h2>
     <div class="clock">00:00.00</div>
     <button class="buzzer" data-action="buzz"><span>${action}</span></button>
@@ -204,14 +204,13 @@ function buzzer(running) {
 }
 
 function start() {
-  if (mode === 'physical') {
-    cards = paperCards
-    buzzer(true)
-  } else {
-    cards = onlineCards()
-    selection(false)
-  }
   started = performance.now()
+  if (mode === 'physical') {
+    buzzer(true)
+    const cap = $('.buzzer')
+    cap.classList.add('is-pressed')
+    setTimeout(() => cap.classList.remove('is-pressed'), 140)
+  } else selection(false)
   tick()
   beep([523, 784])
 }
@@ -228,7 +227,7 @@ function selection(verify) {
       <h2>${verify ? 'Which cards did they collect?' : 'Find the 3 mistakes'}</h2></div>
       <div class="clock">${verify ? formatTime(elapsed) : '00:00.00'}</div>
     </div>
-    <p>${verify ? 'Time is frozen. Select the three numbers on the cards the player handed in.' : 'Select three sentences that use the present perfect continuous incorrectly.'}</p>
+    <p>${verify ? 'Time is frozen. Keep this check off the projector and select the three card numbers.' : 'Select three sentences that use the present perfect continuous incorrectly.'}</p>
     <div class="grid ${verify ? 'numbers' : ''}">
       ${cards.map(card => `<button data-action="pick" data-id="${card.id}" aria-pressed="false">
         <span class="number">${card.id}</span>${verify ? '' : card.text}${icon('check')}</button>`).join('')}
@@ -268,6 +267,27 @@ function stop() {
   }, 140)
 }
 
+// Give both players the same review in printed number order, regardless of
+// where the cards appeared. Only open the teacher's copy on request.
+function answerReview() {
+  const reviews = paperCards.filter(card => card.incorrect || picks.has(card.id)).map(card => {
+    const hit = card.incorrect && picks.has(card.id)
+    const label = hit ? 'Found' : card.incorrect ? 'Missed' : 'Already correct'
+    return `<article><div class="${hit ? 'good' : 'warn'}">Card ${card.id} · ${label}</div>
+      ${card.incorrect ? '<del>' + card.text + '</del>' : ''}
+      <strong>${card.right}</strong><p>${card.reason}</p></article>`
+  }).join('')
+  return `<p>Say one correction aloud. What changed and why?</p>${reviews}
+    <div class="practice-example">
+      <h3>Try a new example</h3>
+      <p>It’s 10 am. Two friends started practicing at 9 am and they’re still practicing. Can you describe it using <strong>since</strong> and then <strong>for</strong>?</p>
+      <details><summary>Show both sentences</summary>
+        <p>They have been practicing <strong>since 9 am</strong>.</p>
+        <p>They have been practicing <strong>for an hour</strong>.</p>
+      </details>
+    </div>`
+}
+
 function results() {
   const { perfect, found } = evaluate(cards, picks)
   let message = 'Find all three to qualify for the leaderboard.'
@@ -281,13 +301,6 @@ function results() {
     beep([523, 659, 784, 1047])
   } else beep([392, 330])
 
-  const reviews = cards.filter(c => c.incorrect || picks.has(c.id)).map(card => {
-    const hit = card.incorrect && picks.has(card.id)
-    const label = hit ? 'Found' : card.incorrect ? 'Missed' : 'Already correct'
-    return `<article><div class="${hit ? 'good' : 'warn'}">Card ${card.id} · ${label}</div>
-      ${card.incorrect ? '<del>' + card.text + '</del>' : ''}
-      <strong>${card.right}</strong><p>${card.reason}</p></article>`
-  }).join('')
   render('results', `<section class="panel">
     <div aria-hidden="true" class="result-guide ${perfect ? 'celebrating' : ''}"></div>
     <div class="eyebrow">${modes[mode]} · ${escapeText(player)} · ${formatTime(elapsed)}</div>
@@ -298,8 +311,10 @@ function results() {
       ${button('scores', icon('trophy') + 'Leaderboard', 'secondary')}
       ${button('retry', mode === 'physical' ? 'Next player' : 'Play again')}
     </div>
-    ${mode === 'online' ? '<h3>Review your answers</h3>' + reviews + button('review', 'Review lesson', 'text-button')
-    : '<p class="aside">Return all nine cards and mix them up before the next round.</p>'}
+    ${mode === 'online' ? '<h3>Review your answers</h3>' + answerReview() + button('review', 'Review lesson', 'text-button')
+    : `<p>Ask the player to explain one correction. Shuffle and cover all nine cards for the next round.</p>
+       <p class="aside">Only open the teacher review away from the projector.</p>
+       ${button('teacherReview', 'Show teacher review', 'text-button')}`}
   </section>`)
 }
 
@@ -343,15 +358,14 @@ const actions = {
   },
   print: () => window.print(),
   buzz() {
-    if (scene === 'running') return stop()
-    if (scene !== 'ready') return
-    start()
-    const cap = $('.buzzer')
-    cap.classList.add('is-pressed')
-    setTimeout(() => cap.classList.remove('is-pressed'), 140)
+    if (scene === 'ready') start()
+    else if (scene === 'running' && mode === 'physical') stop()
   },
   pick,
   finish: () => scene === 'verify' ? results() : stop(),
+  teacherReview() {
+    modal('Teacher review', answerReview() + button('close', 'Hide answers'))
+  },
   retry() {
     if (mode === 'physical') player = ''
     setup()
@@ -382,20 +396,26 @@ document.addEventListener('click', event => {
   actions[node.dataset.action](node, Number(node.dataset.id))
 })
 
-// Return focus to the race after a dialog or a sound toggle so the next
-// Enter from the hardware always reaches the clock.
-function focusBuzzer() {
-  if (mode === 'physical' && ['ready', 'running'].includes(scene)) screen.focus({ preventScroll: true })
+// Enter starts either mode. During online play it selects the focused card.
+function buzzerActive() {
+  return scene === 'ready' || (mode === 'physical' && scene === 'running')
 }
-dialog.addEventListener('close', focusBuzzer)
+
+function focusBuzzer() {
+  if (buzzerActive()) screen.focus({ preventScroll: true })
+}
+dialog.addEventListener('close', () => {
+  if (!dialog.open) dialog.replaceChildren()
+  focusBuzzer()
+})
 $('#audio').addEventListener('click', focusBuzzer)
 
-// A USB buzzer behaves like Enter. Intercept it only on the two race screens.
+// A USB buzzer behaves like Enter. Intercept it only on the buzzer screens.
 // Holding the button must never start and stop the same attempt.
 document.addEventListener('keydown', event => {
   if (event.key !== 'Enter' || event.isComposing) return
   if (event.repeat) { event.preventDefault(); return }
-  if (dialog.open || mode !== 'physical' || !['ready', 'running'].includes(scene)) return
+  if (dialog.open || !buzzerActive()) return
   if (event.target.closest('header button')) return
   event.preventDefault()
   actions.buzz()

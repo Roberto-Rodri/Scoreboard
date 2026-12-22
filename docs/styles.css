@@ -287,6 +287,20 @@ article .warn { color: #a6362e }
 article del,article strong { display: block; margin-top: .35rem }
 article del { color: #944137 }
 article p { font-size: 1rem; margin-top: .4rem }
+.practice-example {
+  background: #ede4ff;
+  border-radius: 18px;
+  text-align: left;
+  padding: 1.15rem;
+}
+.practice-example h3 { margin: 0 0 .5rem; font-size: 1.45rem }
+.practice-example summary {
+  cursor: pointer;
+  font-weight: 950;
+  color: var(--purple);
+  padding-block: .8rem .25rem;
+}
+.practice-example details p { margin-top: .55rem }
 dialog { width: min(94%,35rem); padding-top: 3.1rem }
 dialog::backdrop { background: #210e508c; backdrop-filter: blur(5px) }
 .dismiss { position: absolute; right: .65rem; top: .55rem; box-shadow: none; border: 0; background: transparent }

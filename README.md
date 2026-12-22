@@ -10,21 +10,26 @@ The game started at an English fair. After a short lesson, students pressed a ph
 
 A learner can recite *have or has + been + verb-ing* and still overlook the gap in “We have waiting since noon.” In Between Tenses, learners read complete sentences, identify mistakes and explain how to repair them. Only a round with all three mistakes found qualifies for the leaderboard.
 
+Both modes use the **same nine numbered sentences**. A card keeps its number, wording, correction and explanation wherever it appears. Each round follows the same sequence of practice, preparation, timed search, review and replay.
+
 ## Play online
 
 1. Choose **Online**. The computer guide asks three untimed questions about Maya’s reading time, *have* or *has*, and *for* or *since*. You can use the hints and try again.
-2. Enter a nickname and choose **Start round**. The timer starts when the nine sentences appear.
-3. Select three incorrect sentences. Select a sentence again to change your mind. Press **Finish** to stop the clock.
-4. Review the corrections and explanations, then try another shuffled round.
+2. Enter a nickname and choose **Get ready**. The clock stays at zero until you press the red **Start** button or **Enter**.
+3. Select three incorrect sentences from the shuffled grid. Select a card again to change your mind. Press **Finish** to stop the clock.
+4. Explain one correction aloud. Try the new example using *since* and *for* before revealing both sentences. Choose **Play again** to shuffle the same nine cards.
 
 ## Run a classroom event
 
 1. Choose **Physical** and print the cards on Letter or A4 paper. Cut along the lines. Keep each number with its sentence.
 2. Teach the tense in person using the [short script and answer key](LESSON.md). The app skips the online lesson in this mode.
 3. Connect a USB button configured to send **Enter**. A keyboard or the on-screen red button also works. Use the same computer and browser for the event.
-4. Spread all nine cards face up. Enter a unique nickname and choose **Get ready**. Wait for the player to press the red button before timing begins.
-5. The player presses once, collects three cards with mistakes and presses again. The clock stops immediately.
-6. Select the three numbers the player handed in and choose **Check cards**. Ask the player to say one correction aloud. Return and shuffle the cards before the next turn.
+4. Shuffle the cards and lay them face up under a cover. Enter a unique nickname and choose **Get ready**.
+5. The player presses the red button once. Uncover all nine cards at that moment. The player collects three cards with mistakes and presses again. The clock stops immediately.
+6. Keep the check off the projector. Select the three numbers the player handed in and choose **Check cards**. The result shows the score with the corrections hidden.
+7. On a private screen, choose **Show teacher review** for the same explanations and follow-up example as online. Ask for one correction aloud. Hide the answers, return all nine cards, shuffle and cover them, then choose **Next player**.
+
+For a prize round, keep waiting players away from the cards and answer review. Players can memorize the numbers after a round. Use the fresh example to check whether they can apply the rule.
 
 ## Scoring and privacy
 

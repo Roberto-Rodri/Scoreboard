@@ -13,20 +13,20 @@ export const lesson = [
         We can still use this tense when we can see a result. “Your shoes are muddy! Have you been hiking?”
       </details>`,
     answers: [
-      ['Two hours', 'Maya has been reading for two hours. We know how long she’s been reading. We don’t know how many pages she’s read.', true],
+      ['Two hours', 'Maya has been reading for two hours. She started in the past and is still reading now. We don’t know how many pages she’s read.', true],
       ['Five hours', 'Five o’clock is the time now. Count from three to four, then from four to five. How many hours is that?']
     ]
   },
   {
     title: 'Which word goes after “we”?',
     body: `
-      <p>The <strong>present perfect continuous</strong> focuses on an activity. Maya started in the past and is still reading now.</p>
+      <p>Imagine Maya and I both started reading at three. The <strong>present perfect continuous</strong> has three parts. The last is a verb ending in <strong>-ing</strong>.</p>
       <div class="model">Maya <b>has</b> <b>been</b> <b>reading</b>.</div>
       <p class="rule">Use <strong>has</strong> with he, she, it or a singular noun. Use <strong>have</strong> with I, you, <span>we</span>, they or a plural noun.</p>
       <p class="blank">We <span class="prompt" aria-label="blank">___</span><strong class="solution">have</strong> been reading.</p>`,
     answers: [
-      ['have', 'We have been reading. Use have or has, then been, then the verb ending in -ing.', true],
-      ['has', 'Maya takes “has”. Imagine you’re reading together. Which group includes “we”?']
+      ['have', 'We have been reading for two hours. We can also say “since three o’clock.”', true],
+      ['has', 'Maya and I are reading together. Which group includes “we”?']
     ]
   },
   {

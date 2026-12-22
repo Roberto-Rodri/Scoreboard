@@ -159,6 +159,9 @@ main.lesson {
   .lesson .duration + .practice button { padding-block: .45rem }
   .lesson .reading .feedback { font-size: 1rem }
 }
+@media (max-height: 750px) and (min-width: 1001px) {
+  .lesson .reading:has(.model) > * + * { margin-top: .55rem }
+}
 @media (max-width: 1000px) {
   main.lesson { grid-template-columns: 36% 64% }
   .lesson .reading { padding-inline: 1.4rem }
