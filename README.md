@@ -14,16 +14,18 @@ Both modes use the **same nine numbered sentences**. A card keeps its number, wo
 
 ## Play online
 
-1. Choose **Online**. The computer guide asks three untimed questions about Maya’s reading time, *have* or *has*, and *for* or *since*. You can use the hints and try again.
+1. Choose **Online** and press **Play** for the [narrated lesson](https://roberto-rodri.github.io/Scoreboard/#listen). The computer guide pauses for three untimed questions about Maya’s reading time, *have* or *has*, and *for* or *since*. You can replay a clip, open its transcript, or choose **Read instead** to practice at your own pace.
 2. Enter a nickname and choose **Get ready**. The clock stays at zero until you press the red **Start** button or **Enter**.
 3. Select three incorrect sentences from the shuffled grid. Select a card again to change your mind. Press **Finish** to stop the clock.
 4. Explain one correction aloud. Try the new example using *since* and *for* before revealing both sentences. Choose **Play again** to shuffle the same nine cards.
+
+The speaker button mutes both the voice and sound effects. The lesson includes captions, hints and different sounds for a correct answer and a retry. During the race, all cards sound alike when you select them so everyone has to read the sentences.
 
 ## Run a classroom event
 
 1. Choose **Physical** and print the cards on Letter or A4 paper. Cut along the lines. Keep each number with its sentence.
 2. Teach the tense in person using the [short script and answer key](LESSON.md). The app skips the online lesson in this mode.
-3. Connect a USB button configured to send **Enter**. A keyboard or the on-screen red button also works. Use the same computer and browser for the event.
+3. Connect a USB button configured to send **Enter**. Choose **Test the buzzer**, press and release twice, then check that both **Start** and **Stop** light up. This test saves no score. A keyboard or the on-screen red button also works for a round. Use the same computer and browser for the event.
 4. Shuffle the cards and lay them face up under a cover. Enter a unique nickname and choose **Get ready**.
 5. The player presses the red button once. Uncover all nine cards at that moment. The player collects three cards with mistakes and presses again. The clock stops immediately.
 6. Keep the check off the projector. Select the three numbers the player handed in and choose **Check cards**. The result shows the score with the corrections hidden.
@@ -45,13 +47,13 @@ The playable site uses HTML, CSS and JavaScript modules. Serve the `docs` folder
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Open [localhost on port 8000](http://127.0.0.1:8000/). No database or package installation is needed. To run the scoring and deck tests with Node.js 18 or later, use `node --test tests/game.test.mjs`.
+Open [localhost on port 8000](http://127.0.0.1:8000/). No database or package installation is needed. For seeking within the voice clips, use a server that supports HTTP byte ranges or the hosted game. Run the deck, scoring and sound tests with Node.js 18 or later using `node --test tests/game.test.mjs tests/sounds.test.mjs`.
 
-GitHub Pages serves `/docs` on the `codex/tense-trek` branch. The lesson lives in `docs/lesson.mjs`, the prompts and scoring in `docs/game.mjs`, and the game screens in `docs/app.mjs`. If you change the printed deck, reprint it and update the answer key and tests.
+GitHub Pages serves `/docs` on the `codex/tense-trek` branch. The lesson questions live in `docs/lesson.mjs`. The player in `docs/voice.mjs` follows the caption and illustration timings in `docs/cues.mjs`. The browser generates the sound effects in `docs/sounds.mjs`. The cards and scoring live in `docs/game.mjs` and the screens in `docs/app.mjs`. If you change the printed deck, reprint it and update the answer key and tests.
 
 ## Project history and credits
 
-Roberto Rodri created the original activity and scoreboard. The first project also used a Roblox classroom simulation. The earlier web and backend prototypes remain in `frontend/` and `backend/`. The current browser game runs independently of Roblox and those prototypes.
+Roberto Rodri created the original activity and scoreboard and recorded the four voice clips for this lesson. The first project also used a Roblox classroom simulation. The earlier web and backend prototypes remain in `frontend/` and `backend/`. The current browser game runs independently of Roblox and those prototypes.
 
 This edition was developed with help from OpenAI Codex, including the original SVG illustrations of the computer guide, red buzzer and sky. The game uses [Nunito](docs/assets/nunito-license.txt). The earlier artwork made with OpenAI image generation and the [Jersey 10](docs/assets/jersey-10-license.txt) font remain in the repository. Both fonts use the SIL Open Font License.
 

@@ -1,0 +1,103 @@
+.guided {
+  grid-template-columns: 38% minmax(0,1fr);
+  gap: 4%;
+  align-items: center;
+}
+.guided .recording {
+  width: 100%;
+  position: relative;
+  text-align: left;
+  padding: clamp(1.2rem, 2.5vw, 2.5rem) clamp(1.2rem, 3.2vw, 3rem) 1.3rem;
+  border-radius: 44px;
+}
+.recording::before {
+  content: "";
+  position: absolute;
+  top: 43%;
+  left: -21px;
+  width: 35px;
+  height: 35px;
+  background: var(--butter);
+  border: var(--edge);
+  border-width: 0 0 4px 4px;
+  border-radius: 0 0 0 8px;
+  transform: rotate(45deg);
+}
+.voice-guide {width:100%;filter:drop-shadow(0 12px #38067542)}
+.voice-meta, .parts, .listen-links, .transport {display:flex;align-items:center;gap:12px;justify-content:space-between}
+.parts {gap:6px}
+.parts i {width:25px;height:9px;border-radius:8px;background:#d8c5fa}
+.parts i.lit {background:var(--purple)}
+.recording h2 {margin:.55rem 0 1.2rem;font-size:clamp(2.05rem,3.65vw,3.25rem);line-height:1.06;outline:none}
+.recording .spoken {
+  font-size:clamp(1.45rem,2.1vw,1.8rem);
+  color:var(--ink);
+  letter-spacing:-.02em;
+  font-weight:850;
+  text-align:center;
+  line-height:1.28;
+  min-height:3.85em;
+  display:grid;
+  align-items:center;
+  text-wrap:balance;
+}
+.transport {border-top:2px dashed #d6c7e6; padding:1.3rem 0 .85rem}
+.transport button {min-height:50px;padding:.6rem .8rem;border-radius:16px;border-width:3px}
+.transport .primary {min-width:110px}
+.transport .primary::before {content:"";border:8px solid transparent;border-left:12px solid;border-right:none}
+.voice-guide[data-speaking=true]+.recording .transport .primary::before {border:none;width:6px;border-inline:5px solid;height:16px}
+.transport .secondary {font:900 1.6rem/1 sans-serif;width:50px}
+.transport input {flex:1;width:100%;min-height:36px;accent-color:var(--purple);cursor:pointer}
+.transport time {font-size:1rem;font-weight:950;min-width:11ch;white-space:nowrap;text-align:right}
+.voice-copy {text-align:left;line-height:1.55}
+.listen-links .text-button {padding:.35rem 0}
+.options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin:1rem auto}
+.options:has(button:nth-child(3)) {grid-template-columns:1fr}
+.options button {padding:.5rem .8rem;font-size:1.18rem;border-width:3px;border-radius:16px}
+.options:has(button:nth-child(3)) button {font-size:1.06rem}
+.respond[data-result=correct] [aria-pressed=true] {background:var(--mint)}
+.respond[data-result=wrong] [aria-pressed=true] {background:var(--coral)}
+.recording .hint,.recording .warning {font-weight:850;color:var(--purple);font-size:1rem;text-align:center}
+.respond>p:not(:empty),.warning:not(:empty) {margin:.85rem auto}
+.recording .actions {justify-content:space-between;margin:1.15rem auto .85rem}
+.recording .actions button {padding:.6rem 1.1rem;font-size:1.12rem}
+@media(max-height:800px) and (min-width:701px) {
+  main.guided {padding-block:12px 24px}
+  .guided .recording {padding-block:1.25rem .9rem}
+  .recording:has(.respond:not([hidden])) h2 {font-size:clamp(1.75rem,2.6vw,2.25rem);margin:.45rem 0 .8rem}
+  .recording:has(.respond:not([hidden])) .art-frame {height:112px}
+  .recording .actions {margin:.8rem auto .4rem}
+}
+@media(max-width:1000px) {
+  .guided {grid-template-columns:30% minmax(0,1fr);gap:4%}
+  .guided .recording {padding-inline:1.4rem}
+  .transport {gap:8px}
+  .transport .primary {min-width:94px;font-size:1rem}
+  .transport .secondary {width:44px}
+  .transport time {font-size:.94rem}
+}
+@media(max-width:760px) {
+  main.guided {grid-template-columns:minmax(0,1fr);gap:24px;padding-block:12px 28px}
+  .voice-guide {width:clamp(105px,20vh,200px);margin:auto}
+  .guided:has(.respond:not([hidden])) .voice-guide {width:clamp(90px,15vh,135px)}
+  .guided .recording {padding:1.2rem 1rem .9rem;border-radius:28px}
+  .recording::before {width:21px;height:21px;left:calc(50% - 12px);top:-14px;transform:rotate(135deg)}
+  .voice-meta {gap:6px}
+  .parts {gap:4px}
+  .parts i {width:15px;height:7px}
+  .voice-meta .eyebrow {font-size:.77rem}
+  .recording h2 {font-size:clamp(1.55rem,7vw,2rem);margin:.7rem 0 1rem}
+  .recording .spoken {font-size:1.25rem;margin:.45rem 0}
+  .transport {padding-block:.65rem;flex-wrap:wrap}
+  .transport input {order:-1;flex-basis:100%;margin:0;min-height:28px}
+  .transport button {min-height:44px;padding-inline:.5rem}
+  .transport time {margin-left:auto;font-size:.87rem;min-width:auto}
+  .options button,.recording .actions button {font-size:1rem;padding:.65rem .55rem}
+  .options:has(button:nth-child(3)) button {font-size:1rem}
+  .recording .actions {gap:.75rem}
+  .listen-links .text-button {font-size:.94rem}
+}
+@media (max-width:360px) {
+  .parts i {width:10px}
+  .voice-meta .eyebrow {font-size:.73rem;letter-spacing:.06em}
+}

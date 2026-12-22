@@ -1,5 +1,8 @@
 import { bestTimes, evaluate, formatTime, onlineCards, paperCards, target } from './game.mjs'
 import { lesson } from './lesson.mjs'
+import { voiceLesson } from './voice.mjs'
+import { createSounds } from './sounds.mjs'
+import { testBuzzer } from './buzzer-test.mjs'
 
 const $ = selector => document.querySelector(selector)
 const screen = $('#screen')
@@ -15,6 +18,7 @@ let cards
 let started
 let elapsed
 let frame
+let narration
 const picks = new Set()
 
 // Only scores and the sound setting persist. A lesson or a race can run without storage.
@@ -42,24 +46,7 @@ function standings(category) {
 }
 
 let sound = read('sound', true)
-let context
-function beep(notes = [520]) {
-  if (!sound || !window.AudioContext) return
-  context ??= new AudioContext()
-  if (context.state === 'suspended') context.resume()
-  notes.forEach((hz, i) => {
-    const at = context.currentTime + 0.095 * i
-    const oscillator = context.createOscillator()
-    const gain = context.createGain()
-    oscillator.type = 'triangle'
-    oscillator.frequency.value = hz
-    gain.gain.setValueAtTime(0.065, at)
-    gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.16)
-    oscillator.connect(gain).connect(context.destination)
-    oscillator.start(at)
-    oscillator.stop(at + 0.17)
-  })
-}
+const sounds = createSounds(sound)
 
 function icon(id) {
   return `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`
@@ -82,6 +69,8 @@ function button(action, label, style = 'primary') {
 }
 
 function render(next, html) {
+  narration?.destroy()
+  narration = undefined
   scene = next
   const home = scene === 'home'
   const locked = ['running', 'verify', 'ready'].includes(scene)
@@ -97,6 +86,7 @@ function render(next, html) {
 }
 
 function modal(title, body) {
+  narration?.pause()
   dialog.innerHTML = `<button class="tool square dismiss" aria-label="Close" data-action="close">${icon('close')}</button>
     <h2 id="dialog-title">${title}</h2>${body}`
   dialog.showModal()
@@ -164,7 +154,10 @@ function setup() {
     <div class="eyebrow">${modes[mode]} mode</div>
     <h2>${physical ? 'Set up the cards' : 'Ready to play?'}</h2>
     ${physical ? `<p>Teach the tense, then shuffle the nine cards and cover them until the first press. Use a button that sends <kbd>Enter</kbd> or the keyboard.</p>
-      ${button('print', icon('print') + 'Print 9 cards', 'secondary')}
+      <div class="actions">
+        ${button('print', icon('print') + 'Print 9 cards', 'secondary')}
+        ${button('testBuzzer', 'Test the buzzer', 'secondary')}
+      </div>
       <p>Press <strong>Start</strong>, collect the three cards with mistakes and press <strong>Stop</strong>. Hand the cards to your teacher.</p>`
     : `<p>Press <strong>Start</strong> to reveal nine shuffled cards. Select the <strong>three sentences with mistakes</strong>, then press <strong>Finish</strong> to stop the clock.</p>`}
     <label for="nickname">Player nickname</label>
@@ -174,6 +167,7 @@ function setup() {
     ${physical ? '' : button('review', 'Review lesson', 'text-button')}
   </form>`)
   $('#nickname').value = player
+  $('#nickname').oninvalid = () => sounds.play('limit')
   if (matchMedia('(pointer: fine)').matches) {
     $('#nickname').focus({preventScroll: true})
     $('#nickname').select()
@@ -188,6 +182,7 @@ function setup() {
     }
     picks.clear()
     cards = physical ? paperCards : onlineCards()
+    sounds.play('forward')
     buzzer(false)
   }
 }
@@ -212,7 +207,7 @@ function start() {
     setTimeout(() => cap.classList.remove('is-pressed'), 140)
   } else selection(false)
   tick()
-  beep([523, 784])
+  sounds.play('start')
 }
 
 function tick() {
@@ -241,9 +236,12 @@ function pick(node, id) {
   if (picks.has(id)) picks.delete(id)
   else if (picks.size < target) picks.add(id)
   else {
+    sounds.play('limit')
     $('#count').textContent = 'Deselect a card to swap it.'
     return
   }
+  // Keep the competition fair. The sound only reflects the selection state.
+  sounds.play(picks.has(id) ? 'select' : 'deselect')
   node.setAttribute('aria-pressed', picks.has(id))
   $('#count').textContent = picks.size + ' of 3 selected'
   $('[data-action="finish"]').disabled = picks.size !== target
@@ -256,7 +254,7 @@ function stop() {
   // Freeze on the press. Leave the depressed cap visible briefly before
   // teacher verification without adding the animation time to the result.
   $('.clock').textContent = formatTime(elapsed)
-  beep([392, 262])
+  sounds.play('stop')
   scene = 'stopped'
   $('#nav').disabled = true
   $('.buzzer').disabled = true
@@ -298,8 +296,8 @@ function results() {
     const rank = rows.indexOf(entry)
     message = rank === -1 ? 'Great work! The top 10 times stayed the same.' :
       'You placed #' + (rank + 1) + ' on this browser’s ' + modes[mode] + ' leaderboard!'
-    beep([523, 659, 784, 1047])
-  } else beep([392, 330])
+  }
+  sounds.play(perfect ? 'win' : 'retry')
 
   render('results', `<section class="panel">
     <div aria-hidden="true" class="result-guide ${perfect ? 'celebrating' : ''}"></div>
@@ -342,21 +340,37 @@ const actions = {
     mode = 'physical'
     setup()
   },
-  review() { step = 0; answers.length = 0; teach() },
+  review() {
+    step = 0
+    answers.length = 0
+    render('guided', '')
+    narration = voiceLesson(screen, {
+      sound, sounds, setup, modal,
+      read(index) { step = Math.min(index, lesson.length-1); teach() },
+      answer(index, id) { answers[index] = id }
+    })
+  },
   next() { step++; teach() },
   previous() { if (step > 0) { step--; teach() } else home() },
   answer(node, id) {
     answers[step] = id
+    sounds.play(lesson[step].answers[id][2] ? 'correct' : 'wrong')
     showFeedback()
     $('.actions').scrollIntoView({ block: 'nearest' })
   },
   audio() {
     sound = !sound
+    sounds.setEnabled(sound)
+    narration?.mute(!sound)
     write('sound', sound)
     soundButton()
-    if (sound) beep()
+    if (sound) sounds.play('tap')
   },
   print: () => window.print(),
+  testBuzzer() {
+    modal('Test the buzzer', '<div class="buzzer-test"></div>')
+    testBuzzer(dialog, sounds.play)
+  },
   buzz() {
     if (scene === 'ready') start()
     else if (scene === 'running' && mode === 'physical') stop()
@@ -389,11 +403,39 @@ const actions = {
   clear() { write(boardMode, []); scores() }
 }
 
+// These actions handle their own sounds once the outcome is known.
+const contextual = new Set(['audio', 'answer', 'pick', 'finish', 'buzz'])
+const navigation = {
+  online: 'forward', physical: 'forward', review: 'forward', next: 'forward',
+  setup: 'forward', retry: 'forward', previous: 'back', home: 'back',
+  close: 'back', leave: 'back', cancelClear: 'back'
+}
 document.addEventListener('click', event => {
+  if (event.target.closest('summary')) sounds.play('tap')
   const node = event.target.closest('button[data-action]')
   if (!node || node.disabled) return
-  if (!['audio', 'finish', 'buzz'].includes(node.dataset.action)) beep()
-  actions[node.dataset.action](node, Number(node.dataset.id))
+  const action = node.dataset.action
+  if (!contextual.has(action)) sounds.play(navigation[action] ?? 'tap')
+  actions[action](node, Number(node.dataset.id))
+})
+dialog.addEventListener('cancel', () => sounds.play('back'))
+
+// Listen for deliberate movement, ignoring touch taps, layout changes and
+// focus placed by the game itself when opening screens or showing feedback.
+const interactive = 'button:enabled, summary, input:enabled'
+let hovered
+document.addEventListener('pointermove', event => {
+  if (event.pointerType === 'touch' || event.buttons) return
+  const next = event.target.closest(interactive)
+  if (next && next !== hovered) sounds.play('move')
+  hovered = next
+})
+let tabbing = false
+document.addEventListener('keydown', event => { tabbing = event.key === 'Tab' })
+document.addEventListener('keyup', () => { tabbing = false })
+document.addEventListener('pointerdown', () => { tabbing = false })
+document.addEventListener('focusin', event => {
+  if (tabbing && event.target.matches(interactive)) sounds.play('move')
 })
 
 // Enter starts either mode. During online play it selects the focused card.
@@ -426,3 +468,5 @@ $('#print-sheet').innerHTML = paperCards.map(card =>
     <span class="print-guide"><img src="assets/guide.svg" alt=""></span></div>`).join('')
 soundButton()
 home()
+
+if (location.hash === '#listen') actions.online()

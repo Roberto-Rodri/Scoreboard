@@ -1,0 +1,32 @@
+.buzzer-test {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: .5rem;
+}
+.buzzer-test .test-steps {
+  display: flex;
+  justify-content: center;
+  gap: clamp(.9rem, 5vw, 2rem);
+  border-radius: 18px;
+  padding: .85rem .4rem;
+  background: #ede4ff;
+}
+.test-steps:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px }
+.test-steps strong {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+}
+.test-steps span {
+  display: grid;
+  place-items: center;
+  width: 2em;
+  aspect-ratio: 1;
+  border: 3px solid;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.test-steps strong:not(.received) + strong span { background: var(--butter) }
+.test-steps .received span { background: var(--mint) }
+.buzzer-test [role="status"] { font-weight: 950; color: var(--ink); text-wrap: balance }
+.buzzer-test .actions button { padding-inline: .95rem }
