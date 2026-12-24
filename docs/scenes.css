@@ -1,0 +1,142 @@
+.story-art {
+  container-type: inline-size;
+  width: 100%;
+}
+.story-art .art-frame {
+  height: clamp(108px, 30cqi, 150px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #eae2ff;
+  border-radius: clamp(14px, 4cqi, 24px);
+  font-size: clamp(16px, 6cqi, 32px);
+  font-weight: 1000;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.story-art .art-frame svg {
+  display: block;
+  width: min(100%, 118px);
+  justify-self: center;
+}
+
+/* The two ends stay put as the narrator moves between a point and a span. */
+.story-art .art-timeline {
+  display: grid;
+  grid-template-columns: 1fr 29% 1fr;
+  grid-template-rows: 70% 30%;
+  padding: .2em 2% .35em;
+}
+.story-art .art-timeline:not(:has(.art-line)) { grid-template-rows: 100% }
+.story-art .art-timeline svg { height: 100% }
+.story-art .art-stamp small {
+  display: block;
+  font-size: clamp(13px, 3.7cqi, 18px);
+  color: var(--muted);
+  font-weight: 850;
+  letter-spacing: -.015em;
+  margin-bottom: .18em;
+}
+.story-art .art-line {
+  grid-column: 1/-1;
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 69%;
+  justify-self: center;
+  height: .24em;
+  background: repeating-linear-gradient(90deg, #774ec5 0 2.8%, transparent 2.8% 5%);
+}
+.story-art .art-line::before, .story-art .art-line::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: .46em;
+  height: .46em;
+  border-radius: 50%;
+  border: .11em solid;
+  background: var(--coral);
+}
+.story-art .art-line::before { left: 0 }
+.story-art .art-line::after { right: 0 }
+.story-art .art-line.begin::after { display: none }
+.story-art .art-line b {
+  position: absolute;
+  padding: .1em .52em;
+  font-size: clamp(15px, 5cqi, 23px);
+  border: .13em solid;
+  background: var(--gold);
+  border-radius: 2em;
+  font-weight: 1000;
+}
+.story-art .point .art-line::before { box-shadow: 0 0 0 .18em var(--gold) }
+.story-art .point .art-stamp:first-child { color: var(--purple) }
+.story-art .span .art-line { background: var(--purple) }
+.story-art .span .art-line b { background: var(--mint) }
+
+.story-art .art-words { padding-top: 1.15em; gap: .18em }
+.story-art .art-words b, .story-art .art-groups b {
+  font-weight: 1000;
+  padding: .2em .32em;
+  border-radius: .44em;
+  background: var(--mint);
+  position: relative;
+}
+.story-art .art-words b:nth-of-type(2) { background: var(--gold) }
+.story-art .art-words b:nth-of-type(3) { background: #ffb9af }
+.story-art .art-words small {
+  position: absolute;
+  bottom: calc(100% + .55em);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 1.42em;
+  height: 1.42em;
+  background: #fffaf0;
+  color: var(--purple);
+  font-size: clamp(13px, 3.6cqi, 19px);
+  border-radius: 50%;
+}
+.story-art .art-words .active, .story-art .art-groups .active b {
+  box-shadow: 0 0 0 .09em var(--ink), 0 .18em var(--ink);
+}
+.story-art .art-words .active small, .story-art .art-words em {
+  background: var(--ink);
+  color: var(--gold);
+  font-style: normal;
+  border-radius: .32em;
+}
+.story-art .art-words em { margin-left: .05em; padding-inline: .07em; border-radius: .16em }
+.story-art .art-groups { flex-direction: column; gap: .4em; font-size: clamp(17px, 5cqi, 27px) }
+.story-art .art-groups > div {
+  display: grid;
+  grid-template-columns: 1fr auto 3em;
+  gap: .62em;
+  align-items: center;
+  width: min(90%, 13.6em);
+  color: var(--muted);
+}
+.story-art .art-groups b { background: var(--butter) }
+.story-art .art-groups .active { color: var(--ink) }
+.story-art .art-groups .active b { background: var(--mint) }
+.story-art .art-finish { gap: .6em }
+.story-art .art-finish svg { width: min(32%, 135px) }
+
+@media (prefers-reduced-motion: no-preference) {
+  .story-art .art-words .active, .story-art .art-groups .active b,
+  .story-art .art-line b, .story-art .art-finish svg { animation: voice-pop .32s ease-out }
+  .story-art .span .art-line { animation: voice-trace .6s ease-out }
+  @keyframes voice-pop {
+    0% { transform: scale(.9) }
+    58% { transform: scale(1.06) }
+  }
+  @keyframes voice-trace {
+    from { clip-path: inset(-1em 100% -1em -1em) }
+    to { clip-path: inset(-1em) }
+  }
+}

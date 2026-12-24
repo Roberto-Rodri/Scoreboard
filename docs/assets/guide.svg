@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1380" height="420" viewBox="0 0 1380 420" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="shell" x2="0" y2="1">
+      <stop stop-color="#fffef0"/><stop offset=".62" stop-color="#fff4df"/><stop offset="1" stop-color="#dec8f4"/>
+    </linearGradient>
+    <linearGradient id="glass" x1=".1" y1="0" x2=".95" y2="1">
+      <stop stop-color="#452267"/><stop offset=".5" stop-color="#282051"/><stop offset="1" stop-color="#126478"/>
+    </linearGradient>
+    <linearGradient id="side" x2=".2" y2="1">
+      <stop stop-color="#e5d7ff"/><stop offset="1" stop-color="#9881ee"/>
+    </linearGradient>
+    <path id="spark" d="M0-22Q2-2 19 0Q2 2 0 22Q-2 2-19 0Q-2-2 0-22"/>
+    <g id="computer" stroke="#291555" stroke-width="7" fill="url(#shell)">
+      <!-- Vents and the casing, seen from slightly above. -->
+      <path fill="#a68af1" d="M55 159Q25 132 40 105L52 94Q65 79 93 83L160 102 169 257 107 258Q73 257 58 234Z"/>
+      <path fill="url(#side)" d="M109 62Q114 58 143 59L268 59Q283 59 299 69L338 96 262 295 153 307 79 267Q64 259 64 239L60 111Q60 92 75 84Z"/>
+      <path d="M78 88 110 66Q113 62 148 62L264 63Q280 63 291 70L331 96 148 118Z" fill="#efe7ff" stroke="none"/>
+      <path d="M85 84 135 106 216 97 112 82 99 75Z" fill="#fff" stroke="none"/>
+      <path d="m74 100 54 24m-47 32v52m13-46v53m13-47v54" stroke="#5e3f9c" stroke-width="6"/>
+      <path d="M116 131Q117 99 146 96L312 84Q347 82 349 119L350 255Q351 290 321 293L154 308Q122 310 120 279Z"/>
+      <path d="M125 125Q128 106 150 105L314 93Q335 93 339 114" fill="none" stroke="#fff" stroke-width="8"/>
+      <path d="M144 279Q153 288 174 286L328 271" fill="none" stroke="#fff3ed" stroke-width="7"/>
+      <!-- Rounded CRT glass and inner bevel. -->
+      <path d="M137 144Q138 119 161 118L305 106Q330 105 329 132L330 221Q331 247 309 248L166 260Q141 262 140 238Z" fill="#8d75c5" stroke-width="5"/>
+      <path d="M146 148Q145 128 165 127L303 116Q320 115 321 134L323 221Q323 240 305 241L164 253Q148 254 148 235Z" fill="url(#glass)" stroke-width="4"/>
+      <path d="m161 157 2-9q0-5 8-6l12-1m11-1 4-.4" fill="none" stroke="#a7c5fc" stroke-width="5" opacity=".65"/>
+      <path d="M296 228 309 227 309 216" stroke="#99ffec" opacity=".55" stroke-width="4" fill="none"/>
+      <path d="M260 269 300 265m-143 12 16-1m8 0 7-1" stroke-width="6"/>
+      <circle cx="321" cy="263" r="9" fill="#ffc23e" stroke-width="4"/><circle cx="319" cy="260" r="3.4" fill="#fff9cc" stroke="none"/>
+      <g stroke="none" fill="#ff91a6">
+        <ellipse cx="180" cy="211" rx="13" ry="7"/><ellipse cx="304" cy="201" rx="13" ry="7"/>
+      </g>
+    </g>
+    <g id="keys" stroke="#321958" stroke-width="3" fill="#fff5df">
+      <rect width="14" height="10" x="0" rx="2"/><rect width="14" height="10" x="19" rx="2"/>
+      <rect width="14" height="10" x="38" rx="2"/><rect width="14" height="10" x="57" rx="2"/>
+      <rect width="14" height="10" x="76" rx="2"/><rect width="14" height="10" x="95" rx="2"/>
+      <rect width="14" height="10" x="114" rx="2"/><rect width="14" height="10" x="133" rx="2" fill="#ff816e"/>
+    </g>
+    <g id="scene" stroke="#291555" stroke-width="7" fill="url(#shell)">
+      <!-- Antenna and coiled keyboard cord. -->
+      <path d="M175 90Q152 40 126 36M99 243C85 282 111 334 153 328S171 305 185 327" fill="none"/>
+      <circle cx="124" cy="34" r="17" fill="#ff775f"/>
+      <ellipse cx="120" cy="29" rx="6" ry="4" transform="rotate(-26 120 29)" fill="#fff4da" stroke="none"/>
+      <path d="M324 243Q343 253 379 237" stroke-width="17" fill="none"/>
+      <path d="M324 243Q343 253 379 237" stroke="#ac8be0" stroke-width="6" fill="none"/>
+      <g transform="rotate(-5 212 194)"><use xlink:href="#computer"/></g>
+      <!-- Keyboard jets. -->
+      <g transform="translate(153 321) rotate(-6)">
+        <path d="M30 2H172Q181 2 184 11L195 48Q196 65 184 65L3 65Q-5 64-5 55V47Z" fill="#a487e5"/>
+        <path d="M22 2H168Q179 2 181 11L194 44Q196 51 189 51H3Q-9 51-3 41L12 9Q15 2 22 2Z" fill="url(#shell)" stroke-width="5"/>
+        <use xlink:href="#keys" transform="translate(23 12) scale(.95 1)"/>
+        <use xlink:href="#keys" transform="translate(17 25)"/>
+        <path d="M47 42H130" stroke-width="6"/>
+      </g>
+      <!-- A mitten resting by the ear. -->
+      <path d="M73 212Q81 242 65 251" stroke-width="14" fill="none"/>
+      <path d="M40 273Q33 260 39 254Q30 245 42 237Q42 223 57 228Q66 216 75 229L88 244Q102 263 87 276Q61 299 40 273Z" fill="url(#shell)" stroke-width="6"/>
+      <path d="m43 238 9 6m-13 11 6 4m12-31 7 6" fill="none" stroke-width="4"/>
+      <path d="M76 261Q75 246 65 244Q57 245 60 253L66 268" fill="url(#shell)" stroke-width="4"/>
+      <path d="M104 267Q66 275 75 298L64 290Q56 274 92 258Z" fill="#ff805e" stroke-width="5"/>
+    </g>
+    <g id="pointer" stroke="#291555" stroke-width="6">
+      <path d="M376 255Q355 239 368 221Q358 197 370 195Q379 194 384 210L411 178Q420 168 427 173Q436 180 428 190L412 211Q430 213 427 225Q437 233 428 244Q427 265 399 267Z" fill="url(#shell)"/>
+      <path d="M412 210Q401 207 399 217Q398 225 412 228L426 231M429 245Q406 247 405 235L409 228M404 243Q397 254 413 256" fill="none" stroke-width="4.5"/>
+      <path d="M351 253Q354 232 367 228Q368 251 390 259L386 272Q369 272 351 253Z" fill="#ff825e"/>
+      <path d="m405 153-4-14m32 17 9-12m-1 28 12-2" stroke="#ffe78b" stroke-width="7"/>
+    </g>
+    <g id="stars">
+      <use xlink:href="#spark" fill="#ffe995" transform="translate(41 64)"/>
+      <use xlink:href="#spark" fill="#88ffe0" transform="translate(363 43) scale(.74)"/>
+      <use xlink:href="#spark" fill="#ffe288" transform="translate(383 316) scale(.72)"/>
+      <use xlink:href="#spark" fill="#ffffff" transform="translate(114 376) scale(.65)"/>
+      <circle cx="74" cy="40" r="5" fill="white"/>
+      <circle cx="382" cy="64" r="4" fill="#ff9379"/>
+      <circle cx="63" cy="346" r="6" fill="#76ffe2"/>
+    </g>
+    <g id="smile">
+      <path d="M198 167v23m87-31v23" stroke="#73ffdf" stroke-width="17"/>
+      <path d="M225 210Q243 232 264 206" fill="none" stroke="#73ffdf" stroke-width="8"/>
+    </g>
+  </defs>
+  <g>
+    <use xlink:href="#stars"/>
+    <use xlink:href="#scene"/>
+    <use xlink:href="#pointer"/>
+    <use xlink:href="#smile" transform="rotate(-5 212 194)"/>
+  </g>
+  <g transform="translate(460)">
+    <use xlink:href="#stars"/>
+    <use xlink:href="#scene"/>
+    <use xlink:href="#pointer" transform="rotate(-20 359 249)"/>
+    <g transform="rotate(-5 212 194)">
+      <path d="M183 187q14-31 31-4m49-3q15-31 31-4" stroke="#73ffdf" stroke-width="11" fill="none"/>
+      <path d="M219 205l46-4q-2 31-21 33q-18 2-25-29Z" fill="#73ffdf"/>
+    </g>
+    <path d="M90 65 77 53m14 2-5-14m169 7 4-23m17 24 13-16" stroke="#fff28e" stroke-width="7" fill="none"/>
+  </g>
+  <g transform="translate(920)">
+    <use xlink:href="#stars"/>
+    <use xlink:href="#scene"/>
+    <use xlink:href="#pointer" transform="rotate(4 359 249)"/>
+    <g transform="rotate(-5 212 194)">
+      <path d="M206 167v18m87-32v28" stroke="#73ffdf" stroke-width="15"/>
+      <path d="M232 217q15-11 25-4" fill="none" stroke="#73ffdf" stroke-width="9"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,152 @@
+/* Keep the player, clock and physical switch on the same vertical axis. */
+main.buzzer-screen {
+  justify-items: center;
+  text-align: center;
+  padding-block: clamp(12px, 2.8svh, 36px) clamp(20px, 4svh, 54px);
+}
+.buzzer-screen .eyebrow {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--mint);
+  font-size: clamp(14px, 2.2svh, 20px);
+  font-weight: 1000;
+  margin: 0 0 .55em;
+  text-shadow: 0 2px var(--ink);
+}
+.buzzer-screen h2 {
+  font-size: clamp(26px, min(7.8vw, 7svh), 66px);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+  color: var(--butter);
+  text-shadow: 0 .075em var(--ink);
+  text-wrap: balance;
+  margin: 0;
+}
+.buzzer-screen .clock {
+  color: #ffec95;
+  font-size: min(19vw, 21svh, 222px);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .008em;
+  line-height: 1.08;
+  margin: 1.5svh auto 3.5svh;
+  text-shadow: 0 .055em var(--ink);
+}
+.buzzer-screen p {
+  font-size: clamp(16px, 2.7svh, 24px);
+  font-weight: 850;
+  color: var(--butter);
+  line-height: 1.65;
+  margin: 3.4svh 0 0;
+  text-shadow: 0 2px 3px var(--ink);
+  text-wrap: balance;
+}
+.buzzer-screen kbd {
+  padding: .1em .45em;
+  border: 2px solid #d7c8ff;
+  border-bottom-width: 4px;
+  border-radius: .45em;
+  color: white;
+  background: #412881;
+  font: inherit;
+}
+
+/* The casing and hit target stay fixed while only the red cap travels. */
+.buzzer-screen button.buzzer {
+  position: relative;
+  isolation: isolate;
+  font-size: clamp(27px, min(11.5vw, 5.6svh), 58px);
+  width: 6em;
+  height: 4.5em;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.buzzer-screen .buzzer:focus-visible {
+  outline: .09em solid var(--mint);
+  outline-offset: .18em;
+}
+.buzzer-screen .buzzer::before,
+.buzzer-screen .buzzer::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: .115em solid #21123f;
+  pointer-events: none;
+}
+.buzzer-screen .buzzer::before {
+  inset: .48em 0 .42em;
+  background: linear-gradient(115deg, #fffdff, #b496ff 25%, #725ac0 59%, #a892ef 86%, #6346ac);
+  box-shadow:
+    inset 0 -.08em #5f439c,
+    0 .28em #463270,
+    0 .43em #21123f,
+    0 .58em .18em -.02em #24045266;
+}
+.buzzer-screen .buzzer::after {
+  inset: .64em .32em .65em;
+  background: #361b4a;
+  box-shadow: 0 .05em #e8d7ff;
+}
+.buzzer-screen .buzzer span {
+  --depth: .43em;
+  position: absolute;
+  z-index: 1;
+  inset: 0 .56em 1.16em;
+  display: grid;
+  place-items: center;
+  border: .1em solid #651336;
+  border-radius: 50%;
+  color: white;
+  font-weight: 950;
+  letter-spacing: .01em;
+  text-shadow: 0 .065em .015em #920f2e;
+  background:
+    radial-gradient(ellipse at 32% 13%, #ffb79a, transparent 38%),
+    radial-gradient(ellipse at 50% 32%, #ff483d 2%, #ec142b 58%, #bd0c32 87%);
+  box-shadow:
+    inset 0 .09em .03em #ffb4a4,
+    inset 0 -.12em .03em #fe5f59,
+    inset -.12em -.25em .26em #a104284f,
+    0 var(--depth) #930626,
+    0 calc(var(--depth) + .07em) #5b0a26;
+  transition: transform .13s ease-out, box-shadow .13s ease-out;
+}
+.buzzer-screen .buzzer span::before {
+  content: "";
+  position: absolute;
+  inset: .25em .28em;
+  border-radius: 50%;
+  border-top: .13em solid #fff2dcd9;
+  clip-path: inset(0 52% 70% 10%);
+  transform: rotate(-8deg);
+}
+.buzzer-screen .buzzer span::after {
+  content: "";
+  position: absolute;
+  top: .37em;
+  left: 47%;
+  width: .26em;
+  height: .12em;
+  background: #fff2dcce;
+  border-radius: 50%;
+}
+.buzzer-screen button.buzzer:is(:hover, :active, .is-pressed) {
+  transform: none;
+  box-shadow: none;
+}
+.buzzer-screen .buzzer:is(:active, .is-pressed) span {
+  --depth: .08em;
+  transform: translateY(.35em);
+  transition-duration: .045s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .buzzer-screen .buzzer span { transition: none }
+}
