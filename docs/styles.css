@@ -161,11 +161,11 @@ kbd {
   clip-path: polygon(50% 0,64% 36%,100% 50%,64% 62%,50% 100%,36% 62%,0 50%,36% 36%);
 }
 .logo::after { right: -.85em; left: auto; top: .38em; transform: scale(.76); background: var(--mint) }
+.tagline,.choose { text-shadow: 0 0 2px var(--ink), 0 2px 3px #28145b75 }
 .tagline {
   margin-top: clamp(1.75rem,4.6vh,3.65rem);
   font-size: clamp(1.14rem,1.95vw,1.65rem);
   text-wrap: balance;
-  text-shadow: 0 2px 3px #28145b75;
   font-weight: 800;
 }
 .choose {

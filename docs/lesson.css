@@ -53,7 +53,7 @@ main.lesson {
 .lesson[data-result="wrong"] .rule span { background: #ffdf80; font-weight: 900 }
 .lesson .reading strong { color: var(--ink); font-weight: 1000 }
 .lesson .reading details { font-size: 1rem; color: var(--purple) }
-.lesson summary { cursor: pointer; font-weight: 850 }
+.lesson summary { cursor: pointer; font-weight: 850; min-height: 24px }
 .lesson summary:focus-visible { outline: 3px solid #763dde }
 
 .lesson .timeline, .lesson .model, .lesson .duration {

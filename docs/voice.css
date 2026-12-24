@@ -45,7 +45,7 @@
 .transport button {min-height:50px;padding:.6rem .8rem;border-radius:16px;border-width:3px}
 .transport .primary {min-width:110px}
 .transport .primary::before {content:"";border:8px solid transparent;border-left:12px solid;border-right:none}
-.voice-guide[data-speaking=true]+.recording .transport .primary::before {border:none;width:6px;border-inline:5px solid;height:16px}
+.transport .primary[data-playing]::before {border:none;width:6px;border-inline:5px solid;height:16px}
 .transport .secondary {font:900 1.6rem/1 sans-serif;width:50px}
 .transport input {flex:1;width:100%;min-height:36px;accent-color:var(--purple);cursor:pointer}
 .transport time {font-size:1rem;font-weight:950;min-width:11ch;white-space:nowrap;text-align:right}

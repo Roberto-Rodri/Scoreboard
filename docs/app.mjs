@@ -24,20 +24,33 @@ const picks = new Set()
 // Only scores and the sound setting persist. A lesson or a race can run without storage.
 // Retain the original storage keys so returning players keep their scores.
 const memory = new Map()
-let temporary = false
+const temporary = new Set()
 function read(key, fallback) {
+  if (temporary.has(key)) return memory.get(key) ?? fallback
+  let raw
   try {
-    const raw = temporary ? null : localStorage.getItem('tense-trek.' + key)
-    if (raw !== null) return JSON.parse(raw)
-  } catch { temporary = true }
-  return memory.get(key) ?? fallback
+    raw = localStorage.getItem('tense-trek.' + key)
+  } catch {
+    // Never overwrite a board we couldn't read. Keep the last known scores.
+    temporary.add(key)
+    return memory.get(key) ?? fallback
+  }
+  try {
+    const value = raw === null ? fallback : JSON.parse(raw)
+    memory.set(key, value)
+    return value
+  } catch {
+    // A damaged value can be replaced on the next save to this key alone.
+    return memory.get(key) ?? fallback
+  }
 }
 
 function write(key, value) {
   memory.set(key, value)
+  if (temporary.has(key)) return
   try {
     localStorage.setItem('tense-trek.' + key, JSON.stringify(value))
-  } catch { temporary = true }
+  } catch { temporary.add(key) }
 }
 
 function standings(category) {
@@ -45,7 +58,7 @@ function standings(category) {
   return Array.isArray(rows) ? bestTimes(rows) : []
 }
 
-let sound = read('sound', true)
+let sound = read('sound', true) !== false
 const sounds = createSounds(sound)
 
 function icon(id) {
@@ -85,11 +98,14 @@ function render(next, html) {
   screen.focus({ preventScroll: true })
 }
 
-function modal(title, body) {
+function modal(title, body, focusTarget) {
   narration?.pause()
   dialog.innerHTML = `<button class="tool square dismiss" aria-label="Close" data-action="close">${icon('close')}</button>
     <h2 id="dialog-title">${title}</h2>${body}`
-  dialog.showModal()
+  if (!dialog.open) dialog.showModal()
+  // Replacing an open dialog's contents removes the focused control.
+  if (focusTarget) dialog.querySelector(focusTarget)?.focus()
+  if (!dialog.contains(document.activeElement)) dialog.querySelector('.dismiss').focus()
 }
 
 function home() {
@@ -304,7 +320,7 @@ function results() {
     <div class="eyebrow">${modes[mode]} · ${escapeText(player)} · ${formatTime(elapsed)}</div>
     <h2>${perfect ? 'All 3 found!' : found + ' of 3 found'}</h2>
     <p>${message}</p>
-    ${temporary ? '<p class="aside">Storage unavailable. Scores last for this visit only.</p>' : ''}
+    ${temporary.has(mode) ? '<p class="aside">Storage unavailable. Score changes last for this visit only.</p>' : ''}
     <div class="actions">
       ${button('scores', icon('trophy') + 'Leaderboard', 'secondary')}
       ${button('retry', mode === 'physical' ? 'Next player' : 'Play again')}
@@ -316,7 +332,7 @@ function results() {
   </section>`)
 }
 
-function scores() {
+function scores(focusTarget) {
   const rows = standings(boardMode)
   const table = rows.length ? `<ol>${rows.map((entry, i) =>
     `<li><span>${i + 1}</span><strong>${escapeText(entry.name)}</strong><time>${formatTime(entry.ms)}</time></li>`).join('')}</ol>`
@@ -325,8 +341,8 @@ function scores() {
     <div class="tabs">${Object.entries(modes).map(([id, label]) =>
       `<button data-action="board" data-mode="${id}" aria-pressed="${id === boardMode}">${label}</button>`).join('')}</div>
     ${table}
-    <p class="aside">Top 10 · Best time per nickname · ${temporary ? 'Temporary scores for this visit only' : 'Saved in this browser only'}</p>
-    ${rows.length ? button('confirmClear', 'Clear ' + modes[boardMode] + ' scores', 'text-button') : ''}`)
+    <p class="aside">Top 10 · Best time per nickname · ${temporary.has(boardMode) ? 'Temporary scores for this visit only. Saved scores may return on reload.' : 'Saved in this browser only'}</p>
+    ${rows.length ? button('confirmClear', 'Clear ' + modes[boardMode] + ' scores', 'text-button') : ''}`, focusTarget)
 }
 
 const actions = {
@@ -385,6 +401,9 @@ const actions = {
     setup()
   },
   quit() {
+    // Escape restores focus before the browser dispatches the close event.
+    // The next Enter must reach the buzzer, even immediately after Escape.
+    focusBuzzer()
     modal('Exit this round?', `<p>This attempt won’t be saved. ${scene === 'running' ? 'The clock is still running.' : ''}</p>
       <div class="actions">${button('leave', 'Exit', 'secondary')}${button('close', 'Keep playing')}</div>`)
   },
@@ -392,15 +411,14 @@ const actions = {
   scores() { boardMode = mode; scores() },
   board(node) {
     boardMode = node.dataset.mode
-    scores()
-    $('[data-mode="' + boardMode + '"]').focus()
+    scores('[aria-pressed="true"]')
   },
   confirmClear() {
     modal('Clear scores?', `<p>This removes all ${modes[boardMode]} scores from this browser.</p>
-      <div class="actions">${button('cancelClear', 'Cancel', 'secondary')}${button('clear', 'Clear scores')}</div>`)
+      <div class="actions">${button('cancelClear', 'Cancel', 'secondary')}${button('clear', 'Clear scores')}</div>`, '[data-action="cancelClear"]')
   },
-  cancelClear: scores,
-  clear() { write(boardMode, []); scores() }
+  cancelClear() { scores('[data-action="confirmClear"]') },
+  clear() { write(boardMode, []); scores('[aria-pressed="true"]') }
 }
 
 // These actions handle their own sounds once the outcome is known.
@@ -448,7 +466,6 @@ function focusBuzzer() {
 }
 dialog.addEventListener('close', () => {
   if (!dialog.open) dialog.replaceChildren()
-  focusBuzzer()
 })
 $('#audio').addEventListener('click', focusBuzzer)
 
@@ -460,6 +477,7 @@ document.addEventListener('keydown', event => {
   if (dialog.open || !buzzerActive()) return
   if (event.target.closest('header button')) return
   event.preventDefault()
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
   actions.buzz()
 })
 

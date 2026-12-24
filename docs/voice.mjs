@@ -74,44 +74,45 @@ export function voiceLesson(root, api) {
     sync()
     if (active && !player.paused && !player.ended) frame = requestAnimationFrame(update)
   }
-  function rest() {
+  function playback(speaking) {
     cancelAnimationFrame(frame)
-    api.sounds.setSpeaking(false)
-    guide.dataset.speaking = 'false'
-    guide.style.setProperty('--mouth',0)
-    play.textContent = player.currentTime > 0 ? 'Resume' : 'Play'
+    api.sounds.setSpeaking(speaking)
+    guide.dataset.speaking = speaking
+    // During buffering the guide rests, but the player can still be paused.
+    play.toggleAttribute('data-playing', !player.paused)
+    play.textContent = !player.paused ? 'Pause' : player.currentTime > 0 ? 'Resume' : 'Play'
+    if (speaking) update()
+    else guide.style.setProperty('--mouth',0)
   }
   function unavailable() {
     if (!active) return
-    rest()
+    playback(false)
     failed = true
+    const moveFocus = controls.contains(document.activeElement)
     controls.hidden = false
     $('.transport').hidden = true
     status.textContent = 'Audio is unavailable. Read the transcript or continue with the text lesson.'
+    if (moveFocus) $('[data-voice=transcript]').focus()
   }
   function start() {
     if (failed) return
     status.textContent = ''
+    controls.scrollIntoView({block:'nearest'})
     const n = index
     player.play().catch(error => {
       if (!active || n !== index || error.name === 'AbortError') return
       if (error.name === 'NotAllowedError') {
-        status.textContent = 'Press Play to listen.'
+        status.textContent = 'Playback was blocked. Press Play to retry or choose Read instead.'
+        status.scrollIntoView({block:'nearest'})
         return
       }
       unavailable()
     })
   }
   player.onplaying = () => {
-    if (!active) return
-    api.sounds.setSpeaking(true)
-    cancelAnimationFrame(frame)
-    guide.dataset.speaking = 'true'
-    play.textContent = 'Pause'
-    update()
+    if (active) playback(true)
   }
-  player.onpause = rest
-  player.onwaiting = rest
+  player.onpause = player.onwaiting = () => playback(false)
   player.onerror = unavailable
   player.onseeked = sync
   player.ontimeupdate = sync
@@ -120,10 +121,20 @@ export function voiceLesson(root, api) {
     sync()
   }
   track.onchange = () => api.sounds.play('tap')
+  // Keep precise dragging, but make each arrow change the announced second.
+  track.onkeydown = event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return
+    const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key]
+    if (!step) return
+    event.preventDefault()
+    track.valueAsNumber += step
+    track.oninput()
+    track.onchange()
+  }
 
   function part(i, begin) {
     player.pause()
-    rest()
+    playback(false)
     index = i
     failed = false
     guide.dataset.pose = 'idle'
@@ -150,7 +161,7 @@ export function voiceLesson(root, api) {
 
   player.onended = () => {
     if (!active) return
-    rest()
+    playback(false)
     controls.hidden = true
     const page = lesson[index]
     api.sounds.play(page ? 'ready' : 'correct')

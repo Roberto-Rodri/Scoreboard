@@ -18,6 +18,7 @@ main:has(.grid) {
   background: var(--guide);
 }
 .game-heading > div:first-child { flex: 1; min-width: 0 }
+.game-heading .eyebrow, .game-heading + p { text-shadow: 0 0 2px var(--ink), 0 2px 2px #341258 }
 .game-heading .eyebrow {
   margin: 0 0 4px;
   color: var(--mint);
@@ -41,7 +42,6 @@ main:has(.grid) {
 .game-heading + p {
   margin: .65rem 0 0;
   color: var(--butter);
-  text-shadow: 0 2px 2px #341258;
 }
 .grid {
   display: grid;
@@ -128,9 +128,6 @@ main:has(.grid) {
   .grid.numbers button { min-height: 64px }
   .grid.numbers .number { font-size: 1.5rem; width: 37px; height: 37px }
   .controls {
-    position: sticky;
-    bottom: 8px;
-    z-index: 1;
     background: #341968;
     border-radius: 21px;
     font-size: 1rem;
@@ -138,7 +135,11 @@ main:has(.grid) {
     gap: 8px;
   }
   .controls #count { background: none; padding: 0 }
-  .controls button { min-width: 0; padding: 8px 14px; font-size: 1rem }
+  .controls button { min-width: min-content; overflow-wrap: normal; padding: 8px 14px; font-size: 1rem }
+}
+/* Leave the first row visible on short landscape screens. */
+@media (max-width: 680px) and (min-height: 360px) {
+  .controls { position: sticky; bottom: 8px; z-index: 1 }
 }
 
 /* One sheet on A4 and US Letter. The guide stays visible with background printing off. */
